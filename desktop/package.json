@@ -1,0 +1,33 @@
+{
+  "name": "amp-nts-2026-class8",
+  "version": "1.0.0",
+  "description": "AMP National Talent Search 2026 Class 8 - 100% Offline Study App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^29.4.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.ampnts.class8prep",
+    "productName": "AMP NTS 2026 Class 8",
+    "files": [
+      "main.js",
+      "index.html",
+      "icon.ico",
+      "icon.png"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "icon.ico"
+    },
+    "portable": {
+      "artifactName": "AMP-NTS-2026-Class8-Desktop.exe"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+name: Build AMP NTS 2026 Windows Desktop EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Electron dependencies
+        working-directory: desktop
+        run: npm install
+
+      - name: Build Portable Windows EXE
+        working-directory: desktop
+        run: npm run build:win
+
+      - name: Upload Windows EXE to Actions Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AMP-NTS-2026-Class8-Windows-EXE
+          path: desktop/dist/AMP-NTS-2026-Class8-Desktop.exe
+          if-no-files-found: error
