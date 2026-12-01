@@ -14,49 +14,49 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     :root {
-      --bg: #eef2f6;
-      --surface: #f8fafc;
-      --surface-2: #f1f5f9;
-      --ink: #0f172a;
-      --ink-2: #334155;
-      --muted: #64748b;
-      --border: #d8e0ea;
-      --primary: #1e3a8a;
+      --bg: #edf2f8;
+      --surface: #fcfdff;
+      --surface-2: #f1f6fc;
+      --ink: #071226;
+      --ink-2: #0d1f3c;
+      --muted: #16335b;
+      --border: #cbd7e6;
+      --primary: #17337a;
       --primary-hover: #1e40af;
-      --indigo: #4338ca;
-      --emerald: #059669;
-      --emerald-bg: #e8f8f1;
-      --emerald-bd: #a7f3d0;
-      --amber: #b45309;
-      --amber-bg: #fef7e0;
-      --amber-bd: #fde68a;
-      --rose: #be123c;
-      --rose-bg: #fef0f2;
-      --rose-bd: #fecdd3;
-      --blue-bg: #ebf2fd;
-      --blue-bd: #bfdbfe;
-      --header-bg: rgba(248, 250, 252, 0.96);
+      --indigo: #3730a3;
+      --emerald: #047857;
+      --emerald-bg: #e7f8ef;
+      --emerald-bd: #86efac;
+      --amber: #92400e;
+      --amber-bg: #fef6dc;
+      --amber-bd: #fcd34d;
+      --rose: #9f1239;
+      --rose-bg: #fff0f3;
+      --rose-bd: #fda4af;
+      --blue-bg: #eaf2fe;
+      --blue-bd: #93c5fd;
+      --header-bg: rgba(252, 253, 255, 0.96);
     }
     body.night-comfort {
-      --bg: #111827;
-      --surface: #1b2434;
-      --surface-2: #243044;
-      --ink: #e2e8f0;
-      --ink-2: #cbd5e1;
-      --muted: #94a3b8;
-      --border: #334155;
-      --primary: #60a5fa;
-      --primary-hover: #3b82f6;
-      --indigo: #818cf8;
-      --emerald-bg: #0f2e26;
-      --emerald-bd: #065f46;
-      --amber-bg: #2e2412;
-      --amber-bd: #78350f;
-      --rose-bg: #311722;
-      --rose-bd: #881337;
-      --blue-bg: #172554;
-      --blue-bd: #1e40af;
-      --header-bg: rgba(27, 36, 52, 0.96);
+      --bg: #0c1424;
+      --surface: #131e33;
+      --surface-2: #1a2842;
+      --ink: #f8fafc;
+      --ink-2: #e2ecf8;
+      --muted: #bae6fd;
+      --border: #2c3e5e;
+      --primary: #7dd3fc;
+      --primary-hover: #38bdf8;
+      --indigo: #a5b4fc;
+      --emerald-bg: #0b2d24;
+      --emerald-bd: #059669;
+      --amber-bg: #2e220d;
+      --amber-bd: #b45309;
+      --rose-bg: #351422;
+      --rose-bd: #be123c;
+      --blue-bg: #15254d;
+      --blue-bd: #2563eb;
+      --header-bg: rgba(19, 30, 51, 0.96);
     }
     html, body {
       margin: 0;
@@ -66,12 +66,13 @@
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: clamp(15px, 3.8vw, 16.5px);
       background: var(--bg);
       color: var(--ink);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      line-height: 1.5;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     .math-font { font-family: "KaTeX_Main", "KaTeX_Sans", Georgia, serif; }
@@ -257,15 +258,67 @@
       font-family: "KaTeX_Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700;
     }
     .formula-box {
-      background: var(--amber-bg); border: 1px solid var(--amber-bd); border-radius: 11px;
-      padding: 12px 14px; font-size: 13px; color: var(--ink);
+      background: var(--amber-bg); border: 1px solid var(--amber-bd); border-radius: 12px;
+      padding: 13px 15px; font-size: clamp(14.5px, 3.8vw, 16px); color: var(--ink); line-height: 1.6;
     }
     .example-box {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px;
-      padding: 12px 14px; font-size: 13px; color: var(--ink-2);
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 15px; font-size: clamp(14.5px, 3.8vw, 16px); color: var(--ink); line-height: 1.62;
     }
-    .lesson-list { margin: 6px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--ink-2); }
-    .lesson-list li { margin-bottom: 6px; }
+    .lesson-list { margin: 6px 0 0; padding-left: 20px; font-size: clamp(15px, 3.9vw, 16.5px); color: var(--ink); line-height: 1.62; }
+    .lesson-list li { margin-bottom: 8px; }
+    .topic-heading { margin: 0; font-size: clamp(17.5px, 4.5vw, 20.5px); font-weight: 800; line-height: 1.3; color: var(--ink); }
+    .pyq-subline { font-size: clamp(12.5px, 3.2vw, 13.5px); font-weight: 600; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .sec-kicker { font-size: clamp(12.5px, 3.2vw, 13.5px); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); margin-bottom: 6px; }
+    .topic-summary { margin: 0; font-size: clamp(15px, 4vw, 16.5px); color: var(--ink); font-weight: 500; line-height: 1.62; }
+    .ex-item {
+      margin: 8px 0 0; padding: 10px 12px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: clamp(14.5px, 3.8vw, 16px); color: var(--ink); line-height: 1.6;
+      white-space: pre-line; word-break: break-word; overflow-wrap: anywhere;
+    }
+    .fc-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+    @media (min-width: 640px) { .fc-grid { grid-template-columns: repeat(2, 1fr); } }
+    .fc-card {
+      background: var(--blue-bg); border: 1.5px solid var(--blue-bd); border-radius: 12px;
+      padding: 12px 14px; cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .fc-card:hover { border-color: var(--primary); }
+    .fc-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--primary); letter-spacing: 0.04em; }
+    .fc-front { font-size: clamp(14.5px, 3.9vw, 16px); font-weight: 800; color: var(--ink); margin-top: 3px; line-height: 1.4; }
+    .fc-back {
+      margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--blue-bd);
+      font-size: clamp(14px, 3.7vw, 15.5px); color: var(--ink); line-height: 1.55;
+    }
+    .try-q-card {
+      padding: 13px 14px; border: 1.5px solid var(--border); border-radius: 13px;
+      background: var(--surface); display: flex; flex-direction: column; gap: 8px;
+    }
+    .try-q-trigger {
+      width: 100%; text-align: left; background: transparent; border: none; padding: 0;
+      cursor: pointer; color: var(--ink); font-family: inherit;
+    }
+    .try-q-stem { font-size: clamp(15px, 4vw, 16.8px); font-weight: 700; line-height: 1.55; color: var(--ink); }
+    .try-opt-btn {
+      width: 100%; justify-content: flex-start; text-align: left; font-weight: 600;
+      font-size: clamp(14px, 3.7vw, 15.5px); line-height: 1.45; padding: 9px 12px;
+      white-space: normal; height: auto; color: var(--ink);
+    }
+    .try-opt-btn.picked-right { background: var(--emerald-bg); border-color: var(--emerald); color: var(--ink); }
+    .try-opt-btn.picked-wrong { background: var(--rose-bg); border-color: var(--rose); color: var(--ink); }
+    .try-ans-box {
+      padding: 10px 12px; border-radius: 10px; background: var(--emerald-bg);
+      border: 1px solid var(--emerald-bd); font-size: clamp(14px, 3.7vw, 15.5px); color: var(--ink); line-height: 1.55;
+    }
+    .try-exp-box {
+      margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: var(--blue-bg);
+      border: 1px solid var(--blue-bd); font-size: clamp(14px, 3.7vw, 15.5px); color: var(--ink); line-height: 1.6;
+    }
+    .retake-callout {
+      padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--rose-bd);
+      background: var(--rose-bg); color: var(--ink);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
 
     /* Test Runner Layout */
     .runner-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -273,8 +326,8 @@
     .opt-card {
       width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
       border: 1.5px solid var(--border); background: var(--surface); cursor: pointer;
-      display: flex; align-items: flex-start; gap: 11px; font-size: 14px; color: var(--ink);
-      transition: all 0.15s;
+      display: flex; align-items: flex-start; gap: 11px; font-size: clamp(15px, 3.9vw, 16.5px); color: var(--ink);
+      transition: all 0.15s; line-height: 1.5;
     }
     .opt-card:hover { border-color: #3b82f6; background: var(--blue-bg); }
     .opt-card.selected { border-color: #2563eb; background: var(--blue-bg); box-shadow: 0 0 0 2px #93c5fd; }
@@ -323,9 +376,10 @@
     }
     .modal-card {
       background: var(--surface); color: var(--ink); border: 1px solid var(--border);
-      border-radius: 18px; max-width: 520px; width: 100%; max-height: 90dvh; overflow-y: auto;
+      border-radius: 18px; max-width: 540px; width: 100%; max-height: 90dvh; overflow-y: auto;
       padding: 20px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
     }
+    .modal-card.modal-wide { max-width: 780px; }
     .welcome-overlay {
       position: fixed; inset: 0; z-index: 60;
       background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 55%, #312e81 100%);
@@ -421,7 +475,7 @@
         <button data-pick-class="class10" class="class-gateway-card">
           <div>
             <div style="font-size:16px; font-weight:800; color:var(--ink);">Class 10 (Std X)</div>
-            <div style="font-size:12px; color:var(--muted);">NTSE-Level MAT + Complete 6-Subject SAT + Two Daily Quizzes</div>
+            <div style="font-size:12px; color:var(--muted);">NTSE-Level MAT + Complete 6-Subject SAT + Multi-Subject Daily Plan</div>
           </div>
           <div style="text-align:right;">
             <span id="gwCount-class10" class="badge b-green-soft">Open</span>
@@ -452,8 +506,8 @@
         Your progress, custom Namaz timetable, revisions, doubts, quizzes, and exams are saved privately on this device.
       </p>
       <div style="text-align:left;">
-        <label for="welcomeNameInput" style="font-size:12px; font-weight:700; color:var(--ink-2);">Student Name</label>
-        <input id="welcomeNameInput" type="text" maxlength="40" placeholder="e.g., Suhail Ahmad" class="welcome-input" style="margin-top:6px;" />
+        <label for="welcomeNameInput" style="font-size:13px; font-weight:700; color:var(--ink);">Student Name</label>
+        <input id="welcomeNameInput" type="text" maxlength="40" placeholder="Enter Student Name" class="welcome-input" style="margin-top:6px;" />
       </div>
       <button id="welcomeSaveBtn" class="btn btn-primary" style="width:100%; margin-top:14px; padding:11px; font-size:14px; border-radius:12px;">
         Start My Preparation →
@@ -492,14 +546,14 @@
 
   <main id="mainContainer" class="container">
 
-    <!-- TAB 1: PLAN (24-DAY SCHEDULE + WRITTEN SYLLABUS & THEORY + DEMAND TABLE) -->
+    <!-- TAB 1: PLAN (15-DAY SCHEDULE DEC 2–16 + WRITTEN SYLLABUS & THEORY + DEMAND TABLE) -->
     <section id="tab-plan" class="hidden stack">
       <div class="hero">
         <div class="hero-top">
           <div>
             <div class="hero-eyebrow" id="heroEyebrow">AMP National Talent Search 2026</div>
-            <h2 id="heroGreetingTitle">24-Day Study Plan</h2>
-            <p id="heroSubText">Click any day card below to open its Study Room, read theory notes, complete daily revision, and take quizzes.</p>
+            <h2 id="heroGreetingTitle">15-Day Study Plan (Dec 2 – Dec 16, 2026)</h2>
+            <p id="heroSubText">Click any day card below to open its Study Room, read theory notes, review flash cards, practice examples &amp; Try These MCQs, and take quizzes.</p>
           </div>
           <div class="progress-box">
             <div class="row-between" style="font-size:12px; color:#dbeafe;">
@@ -527,34 +581,33 @@
           <div><strong>2. Practice Problems:</strong> Solve the worked examples and <em>Try These</em> MCQs right inside the topic card.</div>
           <div><strong>3. Save to Doubts:</strong> Tap <strong>Save to Doubts</strong> on any confusing topic to review in-person or query the offline Doubt Solver.</div>
           <div><strong>4. Daily Revision Plan:</strong> Complete the end-of-day <strong>Daily Revision Plan</strong> summarizing today's formulas &amp; rules.</div>
-          <div><strong>5. Daily Quizzes:</strong> Finish immediately with the <strong>Two Daily 15-Question Quizzes</strong> after revision.</div>
+          <div><strong>5. Daily Quizzes:</strong> Finish immediately with the <strong>15-Question Daily Quiz</strong> (with fresh PYQ retakes if score &lt; 10).</div>
         </div>
       </div>
 
       <!-- Plan Sub-Mode Switcher + Edit Time Slots -->
       <div class="row-between">
         <div class="row" id="planModeBtns">
-          <button data-pmode="schedule" class="pill-btn active">📅 24-Day Schedule</button>
+          <button data-pmode="schedule" class="pill-btn active">📅 Dec 2–16 Schedule</button>
           <button data-pmode="syllabus" class="pill-btn">📚 Syllabus &amp; Theory</button>
           <button data-pmode="demand" class="pill-btn">📋 Demand Table</button>
         </div>
         <button id="editTimeSlotsBtn" class="btn btn-blue-soft btn-sm">🕌 Edit Time Slots</button>
       </div>
 
-      <!-- Sub-view A: 24-Day Schedule -->
+      <!-- Sub-view A: Dec 2 – Dec 16 Multi-Subject Schedule -->
       <div id="plan-schedule-view" class="stack">
         <div class="row-between">
           <div class="row" id="weekFilters">
-            <button data-week="all" class="pill-btn active">All 24 Days</button>
-            <button data-week="1" class="pill-btn">Week 1 (Exam 1)</button>
-            <button data-week="2" class="pill-btn">Week 2 (Exam 2)</button>
-            <button data-week="3" class="pill-btn">Week 3 (Exam 3)</button>
-            <button data-week="4" class="pill-btn">Final Revision</button>
+            <button data-week="all" class="pill-btn active">All 15 Days</button>
+            <button data-week="1" class="pill-btn">Days 1–5 (Exam 1)</button>
+            <button data-week="2" class="pill-btn">Days 6–10 (Exam 2)</button>
+            <button data-week="3" class="pill-btn">Days 11–15 (Grand Exam 3)</button>
           </div>
-          <div class="row" style="font-size:11.5px; color:var(--muted);">
-            <span><strong>Dec 7:</strong> Reg Closes</span>
-            <span><strong>Dec 14:</strong> Hall Ticket</span>
-            <span><strong>Dec 19:</strong> Exam (11 AM)</span>
+          <div class="row" style="font-size:12.5px; color:var(--muted); font-weight:600;">
+            <span><strong>Window:</strong> Dec 2 – Dec 16</span>
+            <span><strong>Hall Ticket:</strong> Dec 14</span>
+            <span><strong>Exam:</strong> Dec 19 (11 AM)</span>
           </div>
         </div>
         <div id="scheduleGrid" class="grid-2"></div>
@@ -648,7 +701,7 @@
             <h2 style="margin:0; font-size:19px; font-weight:800;">🔁 Daily Revision Plans (100% Offline)</h2>
             <p style="margin:4px 0 0; font-size:12.5px; color:var(--muted);">Auto-generated formula, concept &amp; rule summaries for every study day. Complete revision before taking each day's quiz!</p>
           </div>
-          <span id="revisionDoneBadge" class="badge b-green-soft">0 / 24 Done</span>
+          <span id="revisionDoneBadge" class="badge b-green-soft">0 / 15 Done</span>
         </div>
         <div class="row" id="revisionFilterBtns" style="margin-top:10px;">
           <button data-rvf="all" class="pill-btn active">All Days</button>
@@ -742,7 +795,7 @@
               </div>
               <span style="font-size:11.5px; font-weight:700; color:#059669;">+1 Mark · No Negative</span>
             </div>
-            <p id="qText" class="math-font" style="margin:14px 0 8px; font-size:15.5px; font-weight:700; line-height:1.55;"></p>
+            <p id="qText" class="math-font" style="margin:14px 0 8px; font-size:clamp(16px, 4.2vw, 18.5px); font-weight:700; line-height:1.58; color:var(--ink);"></p>
             <div id="qSvgWrap"></div>
             <div id="qOptions" class="stack-sm" style="margin-top:14px;"></div>
           </div>
@@ -855,6 +908,8 @@ let state = {
   topicsDone: {},
   revisionsDone: {},
   attempts: {},
+  seenQuizQs: [],
+  quizRetakeCounts: {},
   doubts: [],
   namazConfig: null,
   customPlanMap: {},
@@ -971,6 +1026,8 @@ function loadStudentState(classId, studentId, fallbackName) {
   state.topicsDone = {};
   state.revisionsDone = {};
   state.attempts = {};
+  state.seenQuizQs = [];
+  state.quizRetakeCounts = {};
   state.doubts = [];
   state.namazConfig = defaultNamazConfig(classId);
   state.customPlanMap = {};
@@ -986,6 +1043,8 @@ function loadStudentState(classId, studentId, fallbackName) {
       state.topicsDone = p.topicsDone || {};
       state.revisionsDone = p.revisionsDone || {};
       state.attempts = p.attempts || {};
+      state.seenQuizQs = Array.isArray(p.seenQuizQs) ? p.seenQuizQs : [];
+      state.quizRetakeCounts = p.quizRetakeCounts || {};
       state.doubts = Array.isArray(p.doubts) ? p.doubts : [];
       state.namazConfig = p.namazConfig || defaultNamazConfig(classId);
       state.customPlanMap = p.customPlanMap || {};
@@ -1003,6 +1062,8 @@ function saveState() {
       topicsDone: state.topicsDone,
       revisionsDone: state.revisionsDone,
       attempts: state.attempts,
+      seenQuizQs: (state.seenQuizQs || []).slice(-500),
+      quizRetakeCounts: state.quizRetakeCounts || {},
       doubts: state.doubts,
       namazConfig: state.namazConfig,
       customPlanMap: state.customPlanMap,
@@ -1121,11 +1182,12 @@ function activateStudentProfile(classId, studentId, name) {
 
 function updateHeaderAndHero() {
   const cLabel = currentClassId === "class8" ? "Class 8" : currentClassId === "class10" ? "Class 10" : "UG (Degree)";
+  const totalDays = (APP_DATA && Array.isArray(APP_DATA.schedule) && APP_DATA.schedule.length) ? APP_DATA.schedule.length : 15;
   document.getElementById("headerBrandTitle").textContent = `AMP NTS 2026 · ${cLabel}`;
   document.getElementById("headerBrandSub").textContent = APP_DATA.meta.exam_date || "100% Offline Study Companion";
   document.getElementById("studentBadgeBtn").textContent = (state.studentName || "Student") + " ▾";
   document.getElementById("heroEyebrow").textContent = APP_DATA.meta.exam_name;
-  document.getElementById("heroGreetingTitle").textContent = `Assalamu Alaikum, ${state.studentName}! — 24-Day Study Plan`;
+  document.getElementById("heroGreetingTitle").textContent = `Assalamu Alaikum, ${state.studentName}! — ${totalDays}-Day Study Plan (Dec 2–16)`;
 
   const strat = document.getElementById("strategyCard");
   strat.classList.toggle("hidden", currentClassId === "class8" || state.strategyDismissed);
@@ -1287,9 +1349,11 @@ function getDaySlotModules(d) {
 
 // --- MODAL HELPERS ---
 let modalAction = null;
-function openModal(title, bodyHtml, confirmLabel, onConfirm, hideCancel) {
+function openModal(title, bodyHtml, confirmLabel, onConfirm, hideCancel, isWide) {
   document.getElementById("modalTitle").textContent = title;
   document.getElementById("modalBody").innerHTML = bodyHtml;
+  const modalCard = document.querySelector("#appModal .modal-card");
+  if (modalCard) modalCard.classList.toggle("modal-wide", Boolean(isWide));
   const confBtn = document.getElementById("modalConfirmBtn");
   const cancBtn = document.getElementById("modalCancelBtn");
   const foot = document.getElementById("modalFooterBtns");
@@ -1545,9 +1609,38 @@ function showTab(tabName) {
   if (tabName === "reports") renderReportsDashboard();
 }
 
+function getCustomQuizzesDict() {
+  if (!APP_DATA || !APP_DATA.custom_quizzes) return {};
+  const raw = APP_DATA.custom_quizzes;
+  const out = {};
+  const list = Array.isArray(raw) ? raw : Object.entries(raw).map(([k, v]) => ({ id: (v && v.id) || k, ...v }));
+  list.forEach((q, idx) => {
+    if (!q || !Array.isArray(q.questions) || !q.questions.length) return;
+    const id = q.id || ("custom_quiz_" + (idx + 1));
+    out[id] = {
+      id,
+      day: q.day || 0,
+      date: q.date || "Custom Practice",
+      title: q.title || ("Custom Quiz " + (idx + 1)),
+      scope: q.scope || `${APP_DATA.label || currentClassId} Custom Mix`,
+      time_slot: q.time_slot || "Self-Paced",
+      duration_mins: q.duration_mins || 15,
+      is_full_exam: false,
+      level: q.level || currentClassId,
+      is_custom: true,
+      questions: q.questions.map((m, mi) => ({ ...m, num: m.num || (mi + 1) }))
+    };
+  });
+  return out;
+}
+
+function getAllQuizzesList() {
+  return [...Object.values((APP_DATA && APP_DATA.daily_quizzes) || {}), ...Object.values(getCustomQuizzesDict())];
+}
+
 function getTestById(id) {
   if (!APP_DATA) return null;
-  return (APP_DATA.daily_quizzes && APP_DATA.daily_quizzes[id]) || (APP_DATA.full_exams && APP_DATA.full_exams[id]) || null;
+  return (APP_DATA.daily_quizzes && APP_DATA.daily_quizzes[id]) || getCustomQuizzesDict()[id] || (APP_DATA.full_exams && APP_DATA.full_exams[id]) || null;
 }
 
 function updateProgressStats() {
@@ -1555,7 +1648,7 @@ function updateProgressStats() {
   const slotsPerDay = getActiveTimeSlotsList().length;
   const totalSlots = APP_DATA.schedule.filter(d => d.type !== "exam_day").length * slotsPerDay;
   const doneSlots = Object.values(state.slotsChecked).filter(Boolean).length;
-  const totalTests = Object.keys(APP_DATA.daily_quizzes || {}).length + Object.keys(APP_DATA.full_exams || {}).length;
+  const totalTests = getAllQuizzesList().length + Object.keys(APP_DATA.full_exams || {}).length;
   const doneTests = Object.keys(state.attempts).length;
   const pct = totalSlots > 0 ? Math.min(100, Math.round((doneSlots / totalSlots) * 100)) : 0;
   document.getElementById("overallProgressText").textContent = pct + "%";
@@ -1630,13 +1723,14 @@ function renderScheduleGrid() {
           </div>
         </div>`;
     } else {
+      const lowScore = attempt && attempt.score < 10;
       footerHtml = `
         <div class="row-between" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
           <button data-open-day="${d.day}" class="open-day-btn btn btn-blue-soft btn-sm">📖 Study + Revision (${doneMods}/${totalMods})</button>
           <div class="row">
             ${revDone ? `<span class="badge b-green-soft">Rev ✓</span>` : ""}
-            ${attempt ? `<button data-report="${testId}" class="open-report-btn btn btn-green-soft btn-sm">${attempt.score}/15</button>` : ""}
-            <button data-start="${testId}" class="start-test-btn btn btn-indigo btn-sm">${attempt ? "Retake" : "Quiz 1"}</button>
+            ${attempt ? `<button data-report="${testId}" class="open-report-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-green-soft'} btn-sm">${attempt.score}/15${lowScore ? ' · Low' : ''}</button>` : ""}
+            <button data-start="${testId}" class="start-test-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${attempt ? (lowScore ? "🔄 Retake Quiz" : "Retake Quiz") : "Daily Quiz"}</button>
           </div>
         </div>`;
     }
@@ -1756,59 +1850,210 @@ function renderSyllabusBrowser() {
   }));
 }
 
+// Shared 6-Part Topic Renderer (used cleanly by both Day Study Room & Syllabus Theory Modal)
+function renderTopicFlashCardsHtml(tp, prefixId) {
+  const fcs = Array.isArray(tp.flashCards) ? tp.flashCards : [];
+  const hasImg = Boolean(tp.cardImg);
+  if (!fcs.length && !hasImg) return "";
+  const cardsHtml = fcs.map((fc, i) => `
+    <div class="fc-card" data-fc-card="${prefixId}_${i}" role="button" tabindex="0">
+      <div class="row-between">
+        <span class="fc-tag">${escHtml(fc.tag || "Flash Card")}</span>
+        <span style="font-size:11px;font-weight:700;color:var(--muted);">Tap to flip</span>
+      </div>
+      <div class="fc-front math-font">${escHtml(fc.front || tp.title)}</div>
+      <div class="fc-back math-font" id="fc-back-${prefixId}-${i}">${escHtml(fc.back || "")}</div>
+    </div>`).join("");
+
+  const imgBadge = tp.cardType === "topic" ? "Topic Visual Study Card" : `${tp.subject || "Subject"} Visual Study Reference`;
+  const imgHtml = hasImg ? `
+    <details style="margin-top:9px;">
+      <summary class="btn btn-outline btn-sm" style="display:inline-flex;list-style:none;cursor:pointer;">🖼️ View ${escHtml(imgBadge)}</summary>
+      <div style="margin-top:8px;"><img src="${escHtml(tp.cardImg)}" alt="${escHtml(tp.title)} Flash Card" class="study-card-preview" loading="lazy" /></div>
+    </details>` : "";
+
+  return `
+    <div>
+      <div class="row-between" style="margin-bottom:4px;">
+        <div class="sec-kicker" style="margin:0;">3. Topic Flash Cards (${fcs.length})</div>
+        ${fcs.length ? `<button type="button" class="btn btn-outline btn-sm" data-fc-toggle-all="${prefixId}">Self-Test: Hide Answers</button>` : ""}
+      </div>
+      ${fcs.length ? `<div class="fc-grid">${cardsHtml}</div>` : ""}
+      ${imgHtml}
+    </div>`;
+}
+
+function renderTopicSixPartHtml(tp, prefixId, includeHeaderBlock) {
+  const pts = tp.theoryPoints || tp.key_points || [];
+  const summaryStr = (tp.summary || "").trim();
+  const extraPts = pts.filter((p, i) => !(i === 0 && p && p.trim() === summaryStr));
+  const fms = Array.isArray(tp.formulas) ? tp.formulas : (tp.formulas ? [tp.formulas] : []);
+  const exs = Array.isArray(tp.examples) ? tp.examples : [];
+  const mcqs = (Array.isArray(tp.mcqs) ? tp.mcqs : []).slice(0, 7);
+  const pyqLine = tp.pyqSubtitle || tp.pyqNote || `Last Year (2025) PYQs: ${tp.lastYearPyqCount || 0} · Total PYQs (2020–2025): ${tp.pyqHits || 0}`;
+
+  const pyqCountInMcqs = mcqs.filter(m => m.pyq).length;
+  const topicCovCount = mcqs.length - pyqCountInMcqs;
+
+  const headerHtml = includeHeaderBlock ? `
+    <div>
+      <h4 class="topic-heading">${escHtml(tp.title)}</h4>
+      <div class="pyq-subline">${escHtml(pyqLine)}</div>
+    </div>` : "";
+
+  const explanationHtml = `
+    <div class="stack-sm">
+      <div class="sec-kicker" style="margin:0;">2. Complete Topic Explanation</div>
+      ${summaryStr ? `<p class="topic-summary math-font">${escHtml(summaryStr)}</p>` : ""}
+      ${extraPts.length ? `<ul class="lesson-list math-font">${extraPts.map(p => `<li>${escHtml(p)}</li>`).join("")}</ul>` : ""}
+      ${fms.length ? `<div class="formula-box math-font"><strong>Key Formulas &amp; Rules:</strong><ul style="margin:6px 0 0;padding-left:18px;">${fms.map(f => `<li>${escHtml(f)}</li>`).join("")}</ul></div>` : ""}
+    </div>`;
+
+  const flashHtml = renderTopicFlashCardsHtml(tp, prefixId);
+
+  const examplesHtml = exs.length ? `
+    <div class="example-box math-font">
+      <div class="sec-kicker" style="margin:0 0 4px;">4. Worked Examples (${exs.slice(0, 3).length})</div>
+      ${exs.slice(0, 3).map(e => `<div class="ex-item">${escHtml(e)}</div>`).join("")}
+    </div>` : "";
+
+  const mcqsHtml = mcqs.length ? `
+    <div>
+      <div class="sec-kicker" style="margin-bottom:6px;">5. Try These (${mcqs.length} Questions: ${pyqCountInMcqs} PYQs + ${topicCovCount} Topic-Covering)</div>
+      <div class="stack-sm">
+        ${mcqs.map((mq, idx) => {
+          const qid = `${prefixId}_q_${idx}`;
+          const ansLetter = LETTERS[mq.ans] || "A";
+          const ansText = (mq.options || [])[mq.ans] || "";
+          return `
+            <div class="try-q-card" data-try-card="${qid}">
+              <button type="button" class="try-q-trigger" data-reveal-ans="${qid}" aria-expanded="false">
+                <div class="row-between" style="margin-bottom:4px;">
+                  <span class="badge ${mq.pyq ? 'b-indigo' : 'b-amber'}">Q${idx + 1} · ${mq.pyq ? 'PYQ' : 'Topic Coverage'}</span>
+                  <span style="font-size:12px;font-weight:700;color:var(--primary);">Tap question to reveal Answer</span>
+                </div>
+                <div class="try-q-stem math-font">${escHtml(mq.q)}</div>
+              </button>
+              <div style="display:grid;gap:6px;">
+                ${(mq.options || []).map((opt, oi) => `
+                  <button type="button" data-try-qid="${qid}" data-try-opt="${oi}" data-try-ans="${mq.ans}" class="btn btn-outline try-opt-btn math-font">
+                    <strong style="margin-right:6px;">${LETTERS[oi]}.</strong><span>${escHtml(opt)}</span>
+                  </button>`).join("")}
+              </div>
+              <div class="row-between">
+                <button type="button" class="btn btn-blue-soft btn-sm" data-reveal-ans="${qid}">Show / Hide Answer</button>
+              </div>
+              <div id="try-ans-${qid}" class="try-ans-box hidden">
+                <div class="row-between">
+                  <div>
+                    <strong style="color:var(--emerald);">Answer: (${ansLetter})</strong>
+                    <span class="math-font">${escHtml(ansText)}</span>
+                    <span id="try-pick-msg-${qid}" style="margin-left:6px;font-weight:800;"></span>
+                  </div>
+                  <button type="button" class="btn btn-indigo btn-sm" data-toggle-exp="${qid}">Show Explanation</button>
+                </div>
+                <div id="try-exp-${qid}" class="try-exp-box hidden math-font">
+                  <strong>Explanation:</strong> ${escHtml(mq.exp || "")}
+                </div>
+              </div>
+            </div>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  return `${headerHtml}${explanationHtml}${flashHtml}${examplesHtml}${mcqsHtml}`;
+}
+
+function wireTopicInteractiveHandlers(rootEl, scopePrefix) {
+  if (!rootEl) return;
+  rootEl.querySelectorAll(`[data-fc-toggle-all^="${scopePrefix}"]`).forEach(btn => {
+    btn.addEventListener("click", () => {
+      const sc = btn.dataset.fcToggleAll;
+      const cards = rootEl.querySelectorAll(`[id^="fc-back-${sc}-"]`);
+      const hideMode = btn.dataset.hiddenMode !== "1";
+      cards.forEach(el => el.classList.toggle("hidden", hideMode));
+      btn.dataset.hiddenMode = hideMode ? "1" : "0";
+      btn.textContent = hideMode ? "Show All Flash Card Answers" : "Self-Test: Hide Answers";
+    });
+  });
+
+  rootEl.querySelectorAll(`[data-fc-card^="${scopePrefix}"]`).forEach(card => {
+    const toggleCard = () => {
+      const parts = card.dataset.fcCard.split("_");
+      const idx = parts.pop();
+      const sc = parts.join("_");
+      const back = document.getElementById(`fc-back-${sc}-${idx}`);
+      if (back) back.classList.toggle("hidden");
+    };
+    card.addEventListener("click", toggleCard);
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCard(); } });
+  });
+
+  rootEl.querySelectorAll(`[data-reveal-ans^="${scopePrefix}"]`).forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.dataset.revealAns;
+      const ansEl = document.getElementById(`try-ans-${qid}`);
+      if (!ansEl) return;
+      const willShow = ansEl.classList.contains("hidden");
+      ansEl.classList.toggle("hidden");
+      const trig = rootEl.querySelector(`.try-q-trigger[data-reveal-ans="${qid}"]`);
+      if (trig) trig.setAttribute("aria-expanded", String(willShow));
+    });
+  });
+
+  rootEl.querySelectorAll(`[data-try-qid^="${scopePrefix}"]`).forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.dataset.tryQid;
+      const oi = Number(btn.dataset.tryOpt);
+      const ans = Number(btn.dataset.tryAns);
+      rootEl.querySelectorAll(`[data-try-qid="${qid}"]`).forEach(b => {
+        b.classList.remove("picked-right", "picked-wrong");
+        const bOpt = Number(b.dataset.tryOpt);
+        if (bOpt === oi) b.classList.add(oi === ans ? "picked-right" : "picked-wrong");
+        if (bOpt === ans && oi !== ans) b.classList.add("picked-right");
+      });
+      const ansEl = document.getElementById(`try-ans-${qid}`);
+      const msgEl = document.getElementById(`try-pick-msg-${qid}`);
+      if (ansEl) ansEl.classList.remove("hidden");
+      if (msgEl) {
+        msgEl.style.color = oi === ans ? "var(--emerald)" : "var(--rose)";
+        msgEl.textContent = oi === ans ? "· Your Choice: Correct ✓" : `· Your Choice: ${LETTERS[oi]} ✗`;
+      }
+    });
+  });
+
+  rootEl.querySelectorAll(`[data-toggle-exp^="${scopePrefix}"]`).forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.dataset.toggleExp;
+      const expEl = document.getElementById(`try-exp-${qid}`);
+      if (!expEl) return;
+      const isHidden = expEl.classList.toggle("hidden");
+      btn.textContent = isHidden ? "Show Explanation" : "Hide Explanation";
+    });
+  });
+}
+
 function openTopicTheoryModal(topicId) {
   const tp = (APP_DATA.syllabus || []).find(x => x.id === topicId) || getLessonById(topicId);
   if (!tp) return;
-  const pts = tp.theoryPoints || tp.key_points || [];
-  const fms = Array.isArray(tp.formulas) ? tp.formulas : (tp.formulas ? [tp.formulas] : []);
-  const exs = tp.examples || [];
-  const mcqs = tp.mcqs || [];
-
-  const mcqHtml = mcqs.slice(0, 7).map((mq, idx) => `
-    <div style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);">
-      <div style="font-size:12.5px;font-weight:700;" class="math-font">Q${idx + 1}. ${escHtml(mq.q)}</div>
-      <div style="display:grid;gap:4px;margin-top:6px;">
-        ${(mq.options || []).map((opt, oi) => `
-          <button type="button" data-try-q="${idx}" data-try-o="${oi}" data-try-ans="${mq.ans}" class="btn btn-outline btn-sm try-opt-btn" style="justify-content:flex-start;text-align:left;font-weight:600;">
-            ${LETTERS[oi]}. ${escHtml(opt)}
-          </button>`).join("")}
-      </div>
-      <div id="try-exp-${idx}" class="hidden" style="margin-top:6px;padding:7px 9px;border-radius:8px;background:var(--blue-bg);font-size:12px;"></div>
-    </div>`).join("");
+  const prefixId = "modal_" + tp.id.replace(/[^a-zA-Z0-9_-]/g, "_");
+  const bodyHtml = renderTopicSixPartHtml(tp, prefixId, true);
 
   openModal(
-    tp.title,
+    tp.subject || "Topic Study Notes",
     `<div class="stack-sm">
       <div class="row">
         <span class="badge b-indigo">${escHtml(tp.subject)}</span>
         ${tp.heaviness ? `<span class="badge b-amber">${tp.heaviness}</span>` : ""}
         ${tp.estMins ? `<span class="badge b-green-soft">⏱️ ${formatMinsLabel(tp.estMins)}</span>` : ""}
       </div>
-      ${tp.cardImg ? `<div><img src="${escHtml(tp.cardImg)}" alt="Visual Study Card" class="study-card-preview" loading="lazy" /></div>` : ""}
-      <div>
-        <strong style="font-size:13px;color:var(--primary);">Core Theory &amp; Rules</strong>
-        <ul class="lesson-list math-font">${pts.map(p => `<li>${escHtml(p)}</li>`).join("")}</ul>
-      </div>
-      ${fms.length ? `<div class="formula-box math-font"><strong>Key Formulas &amp; Shortcuts:</strong><ul style="margin:6px 0 0;padding-left:18px;">${fms.map(f => `<li>${escHtml(f)}</li>`).join("")}</ul></div>` : ""}
-      ${exs.length ? `<div class="example-box math-font"><strong>Worked Examples:</strong>${exs.map(e => `<p style="margin:5px 0;">• ${escHtml(e)}</p>`).join("")}</div>` : ""}
-      ${mcqs.length ? `<div><strong style="font-size:13px;color:var(--primary);">Try These Practice MCQs (${Math.min(7, mcqs.length)})</strong><div class="stack-sm" style="margin-top:6px;">${mcqHtml}</div></div>` : ""}
+      ${bodyHtml}
       <button type="button" id="modalSaveDoubtBtn" class="btn btn-blue-soft">❓ Save This Topic to In-Person Doubts</button>
     </div>`,
-    "Close", () => closeModal(), true
+    "Close", () => closeModal(), true, true
   );
 
-  document.querySelectorAll(".try-opt-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const qi = Number(btn.dataset.tryQ);
-      const oi = Number(btn.dataset.tryO);
-      const ans = Number(btn.dataset.tryAns);
-      const expEl = document.getElementById(`try-exp-${qi}`);
-      const mq = mcqs[qi];
-      expEl.classList.remove("hidden");
-      expEl.innerHTML = `<strong style="color:${oi === ans ? '#059669' : '#be123c'};">${oi === ans ? 'Correct ✓' : 'Try Again ✗ (Answer: ' + LETTERS[ans] + ')'}</strong> — ${escHtml(mq.exp || "")}`;
-    });
-  });
-
+  wireTopicInteractiveHandlers(document.getElementById("modalBody"), prefixId);
   document.getElementById("modalSaveDoubtBtn").addEventListener("click", () => {
     addTopicToDoubts(topicId);
   });
@@ -1860,16 +2105,18 @@ function openDayDetail(dayNum) {
   stopTopicTimer();
   const d = APP_DATA.schedule.find(x => x.day === dayNum);
   if (!d) return;
+  const totalDays = (APP_DATA.schedule || []).length || 15;
   state.activeDayNum = dayNum;
   hideAllViews();
   document.getElementById("view-day-detail").classList.remove("hidden");
   document.getElementById("prevDayNavBtn").disabled = dayNum <= 1;
-  document.getElementById("nextDayNavBtn").disabled = dayNum >= 24;
+  document.getElementById("nextDayNavBtn").disabled = dayNum >= totalDays;
   renderDayDetailContent(d);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderDayDetailContent(d) {
+  const totalDays = (APP_DATA.schedule || []).length || 15;
   const slotBuckets = getDaySlotModules(d);
   let totalCount = 0, doneCount = 0, totalMins = 0;
   slotBuckets.forEach(b => b.items.forEach((pair, idx) => {
@@ -1883,12 +2130,12 @@ function renderDayDetailContent(d) {
     <div class="hero-top">
       <div>
         <div class="row" style="margin-bottom:6px;">
-          <span class="badge" style="background:#fbbf24;color:#0f172a;">Day ${d.day} of 24</span>
+          <span class="badge" style="background:#fbbf24;color:#0f172a;">Day ${d.day} of ${totalDays}</span>
           <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">${escHtml(d.phase)}</span>
           ${d.milestone ? `<span class="badge" style="background:rgba(52,211,153,0.25);color:#a7f3d0;">${escHtml(d.milestone)}</span>` : ""}
         </div>
         <h2>${escHtml(d.label)} — Complete Study Room</h2>
-        <p>Complete each timed topic below, review your <strong>Daily Revision Plan</strong> at the end of the day, and take the quiz immediately after!</p>
+        <p>Complete each topic's Explanation, Flash Cards, Examples &amp; 7 Try These MCQs below, then finish with your Daily Revision Plan and Daily Quiz!</p>
       </div>
       <div class="progress-box">
         <div class="row-between" style="font-size:12px;color:#dbeafe;">
@@ -1911,18 +2158,20 @@ function renderDayDetailContent(d) {
       const isThisTimer = activeTopicTimer.key === tKey;
       const shownSecs = isThisTimer ? activeTopicTimer.remaining : mins * 60;
       const isRev = sd.legacyKey === "isha_rev";
+      const pyqLine = les.pyqSubtitle || les.pyqNote || `Last Year (2025) PYQs: ${les.lastYearPyqCount || 0} · Total PYQs (2020–2025): ${les.pyqHits || 0}`;
 
       return `
-        <div class="card stack-sm" style="${isDone ? 'border-color:#34d399;background:var(--emerald-bg);' : ''}">
+        <div class="card stack-sm" data-topic-card="${tKey}" style="${isDone ? 'border-color:#34d399;background:var(--emerald-bg);' : ''}">
           <div class="row-between" style="padding-bottom:10px;border-bottom:1px solid var(--border);">
-            <div>
+            <div style="flex:1 1 240px;">
               <div class="row" style="margin-bottom:5px;">
                 <span class="badge b-indigo">${escHtml(les.subject)}</span>
                 <span class="badge ${isRev ? 'b-sky' : 'b-amber'}">${isRev ? "Revision Target" : "Study Target"}</span>
                 ${les.heaviness ? `<span class="badge b-slate">${les.heaviness}</span>` : ""}
                 <span class="badge b-slate">⏱️ ${formatMinsLabel(mins)}</span>
               </div>
-              <h4 style="margin:0;font-size:16px;font-weight:800;">${escHtml(les.title)}</h4>
+              <h4 class="topic-heading">1. ${escHtml(les.title)}</h4>
+              <div class="pyq-subline">${escHtml(pyqLine)}</div>
             </div>
             <div class="row">
               <div class="timer-chip">⏱ <span id="ttimer-${tKey}">${formatTime(shownSecs)}</span></div>
@@ -1937,25 +2186,7 @@ function renderDayDetailContent(d) {
               </label>
             </div>
           </div>
-
-          <p class="math-font" style="margin:0;font-size:13.5px;color:var(--ink-2);">${escHtml(les.summary)}</p>
-
-          <div>
-            <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;">Easy Points &amp; Core Rules</div>
-            <ul class="lesson-list math-font">
-              ${(les.key_points || []).map(kp => `<li>${escHtml(kp)}</li>`).join("")}
-            </ul>
-          </div>
-
-          ${les.formulas ? `<div class="formula-box math-font"><strong>Easy Trick / Formula:</strong> ${escHtml(les.formulas)}</div>` : ""}
-
-          ${(les.examples && les.examples.length) ? `
-            <div class="example-box math-font">
-              <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--primary);margin-bottom:4px;">Solved Examples</div>
-              ${les.examples.map(ex => `<p style="margin:4px 0;">• ${escHtml(ex)}</p>`).join("")}
-            </div>` : ""}
-
-          ${les.cardImg ? `<div><button data-view-card="${escHtml(les.cardImg)}" data-card-title="${escHtml(les.title)}" class="view-card-btn btn btn-outline btn-sm">🖼️ Open Visual Study Reference Sheet</button></div>` : ""}
+          ${renderTopicSixPartHtml(les, tKey, false)}
         </div>`;
     }).join("");
 
@@ -1981,9 +2212,7 @@ function renderDayDetailContent(d) {
     });
   });
   document.querySelectorAll(".day-doubt-btn").forEach(b => b.addEventListener("click", () => addCustomTopicDoubt(b.dataset.dayDoubt, b.dataset.dayTitle, b.dataset.daySub)));
-  document.querySelectorAll(".view-card-btn").forEach(b => b.addEventListener("click", () => {
-    openModal(b.dataset.cardTitle + " — Visual Study Sheet", `<img src="${escHtml(b.dataset.viewCard)}" class="study-card-preview" />`, "Close", () => closeModal(), true);
-  }));
+  wireTopicInteractiveHandlers(document.getElementById("dayDetailSlots"), `d${d.day}_`);
 
   document.querySelectorAll(".topic-timer-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -2074,30 +2303,26 @@ function renderDayDetailContent(d) {
   } else {
     const isExam = d.type === "exam";
     const testId = isExam ? d.exam_id : ("quiz_day_" + d.day);
-    const quiz2Id = (!isExam && APP_DATA.daily_quizzes && APP_DATA.daily_quizzes[`quiz_day_${d.day}_b`]) ? `quiz_day_${d.day}_b` : null;
     const attempt = state.attempts[testId];
-    const attempt2 = quiz2Id ? state.attempts[quiz2Id] : null;
+    const lowScore = !isExam && attempt && attempt.score < 10;
     testCard.innerHTML = `
       <div class="hero">
         <div class="row-between">
           <div>
             <span class="badge" style="background:rgba(255,255,255,0.16);color:#fcd34d;">${isExam ? "9:00 PM – 10:30 PM · 90-Min Full Exam" : "Immediately After Daily Revision"}</span>
             <h3 style="margin:6px 0 4px;font-size:18px;">${escHtml(d.quiz_title)}</h3>
-            <p style="margin:0;font-size:13px;color:#dbeafe;">
-              ${attempt ? `Quiz 1 Score: <strong>${attempt.score} / ${attempt.total} (${attempt.pct}%)</strong>` : (isExam ? "100 MCQs · Instant score &amp; explanations." : "15 MCQs · Instant score &amp; step-by-step explanations.")}
-              ${attempt2 ? ` · Quiz 2 Score: <strong>${attempt2.score}/15</strong>` : ""}
+            <p style="margin:0;font-size:13.5px;color:#dbeafe;">
+              ${attempt ? `Latest Score: <strong>${attempt.score} / ${attempt.total} (${attempt.pct}%)</strong>${lowScore ? " — Score below 10! Retake recommended with fresh PYQs." : ""}` : (isExam ? "100 MCQs · Instant score &amp; explanations." : "15 Level-Calibrated MCQs · Instant score &amp; step-by-step explanations.")}
             </p>
           </div>
           <div class="row">
             <button id="dayOpenReportBtn" class="btn btn-outline">${attempt ? "View Report" : "Answer Key"}</button>
-            <button id="dayStartTestBtn" class="btn btn-amber">${attempt ? "Retake Quiz 1" : (isExam ? "Start 90-Min Exam" : "Start Quiz 1 (15 Qs)")}</button>
-            ${quiz2Id ? `<button id="dayStartQuiz2Btn" class="btn btn-emerald">${attempt2 ? "Retake Quiz 2" : "Start Quiz 2 (15 Qs)"}</button>` : ""}
+            <button id="dayStartTestBtn" class="btn ${lowScore ? 'btn-rose-soft' : 'btn-amber'}">${attempt ? (lowScore ? "🔄 Retake Quiz (< 10)" : (isExam ? "Retake 90-Min Exam" : "🔄 Retake Quiz (Fresh Qs)")) : (isExam ? "Start 90-Min Exam" : "Start Daily Quiz (15 Qs)")}</button>
           </div>
         </div>
       </div>`;
     document.getElementById("dayStartTestBtn").addEventListener("click", () => startTest(testId));
     document.getElementById("dayOpenReportBtn").addEventListener("click", () => openReport(testId));
-    if (quiz2Id) document.getElementById("dayStartQuiz2Btn").addEventListener("click", () => startTest(quiz2Id));
   }
 }
 
@@ -2248,13 +2473,13 @@ function renderRevisionTab() {
             ${done ? "Done ✓" : "Mark Done"}
           </label>
         </div>
-        <p style="margin:0;font-size:13px;color:var(--ink-2);">${escHtml(r.summary)}</p>
+        <p style="margin:0;font-size:clamp(14px, 3.6vw, 15.5px);color:var(--ink-2);">${escHtml(r.summary)}</p>
         ${(r.keyConcepts && r.keyConcepts.length) ? `
           <ul class="lesson-list math-font" style="margin:0;">${r.keyConcepts.slice(0, 4).map(c => `<li>${escHtml(c)}</li>`).join("")}</ul>` : ""}
         ${(r.formulas && r.formulas.length) ? `<div class="formula-box math-font"><strong>Formulas / Rules:</strong> ${escHtml(r.formulas.slice(0, 3).join(" • "))}</div>` : ""}
         <div class="row-between" style="padding-top:6px;border-top:1px solid var(--border);">
           <button data-rev-open-day="${r.day}" class="btn btn-outline btn-sm">Open Day ${r.day} Study Room</button>
-          ${r.quizId ? `<button data-rev-quiz="${r.quizId}" class="btn btn-indigo btn-sm">${qAtt ? `Quiz Done (${qAtt.score}/${qAtt.total}) · Retake` : "Finish Revision → Take Daily Quiz"}</button>` : ""}
+          ${r.quizId ? `<button data-rev-quiz="${r.quizId}" class="btn ${(qAtt && qAtt.score < 10) ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${qAtt ? `${qAtt.score}/${qAtt.total}${qAtt.score < 10 ? ' (<10)' : ''} · 🔄 Retake Quiz` : "Finish Revision → Take Daily Quiz"}</button>` : ""}
         </div>
       </div>`;
   }).join("");
@@ -2268,26 +2493,136 @@ function renderRevisionTab() {
 }
 
 // --- TAB 4: QUIZZES & TAB 5: FULL EXAMS ---
+function markQuestionsAsSeen(qs) {
+  const seen = new Set(Array.isArray(state.seenQuizQs) ? state.seenQuizQs : []);
+  (qs || []).forEach(q => { if (q && q.q) seen.add(q.q); });
+  state.seenQuizQs = Array.from(seen).slice(-500);
+}
+
+function pickBalancedQuestions(pool, needed, pickedList, pickedStemSet, tagLabel) {
+  if (needed <= 0 || !pool.length) return;
+  const bySub = {};
+  pool.forEach(m => {
+    if (pickedStemSet.has(m.q)) return;
+    const sub = m.subject || "General";
+    if (!bySub[sub]) bySub[sub] = [];
+    bySub[sub].push(m);
+  });
+  const subs = Object.keys(bySub);
+  if (!subs.length) return;
+  // Offset starting subject rotation using retake counts for variety across attempts
+  const offset = pickedList.length % subs.length;
+  let round = 0;
+  let progressed = true;
+  while (pickedList.length < needed && progressed) {
+    progressed = false;
+    for (let i = 0; i < subs.length; i++) {
+      if (pickedList.length >= needed) break;
+      const arr = bySub[subs[(i + offset) % subs.length]];
+      if (round < arr.length) {
+        const m = arr[round];
+        if (!pickedStemSet.has(m.q)) {
+          pickedStemSet.add(m.q);
+          pickedList.push({
+            subject: m.subject,
+            topic: m.topic,
+            q: m.q,
+            svg: m.svg || "",
+            options: m.options,
+            ans: m.ans,
+            exp: m.exp,
+            pyq: Boolean(m.pyq),
+            tag: m.pyq ? "Fresh PYQ Retake" : tagLabel,
+            num: pickedList.length + 1
+          });
+        }
+        progressed = true;
+      }
+    }
+    round++;
+  }
+}
+
+function buildDistinctRetakeTest(baseTest) {
+  const targetCount = (baseTest.questions && baseTest.questions.length) ? baseTest.questions.length : 15;
+  const prevAtt = state.attempts[baseTest.id] || null;
+  const retakeNum = (state.quizRetakeCounts[baseTest.id] || 0) + 1;
+
+  const seenSet = new Set(Array.isArray(state.seenQuizQs) ? state.seenQuizQs : []);
+  (baseTest.questions || []).forEach(q => { if (q && q.q) seenSet.add(q.q); });
+  const lastAttSet = new Set();
+  if (prevAtt && Array.isArray(prevAtt.questions)) {
+    prevAtt.questions.forEach(q => {
+      if (q && q.q) { seenSet.add(q.q); lastAttSet.add(q.q); }
+    });
+  }
+
+  // Gather complete class-calibrated MCQ bank (syllabus + any custom quizzes)
+  const bankMap = new Map();
+  (APP_DATA.syllabus || []).forEach(tp => {
+    (tp.mcqs || []).forEach(m => {
+      if (m && m.q && !bankMap.has(m.q)) {
+        bankMap.set(m.q, { ...m, subject: m.subject || tp.subject, topic: m.topic || tp.title });
+      }
+    });
+  });
+  Object.values(getCustomQuizzesDict()).forEach(cq => {
+    (cq.questions || []).forEach(m => {
+      if (m && m.q && !bankMap.has(m.q)) bankMap.set(m.q, { ...m });
+    });
+  });
+  const allCandidates = Array.from(bankMap.values());
+
+  const unseenPyq = allCandidates.filter(m => !seenSet.has(m.q) && m.pyq);
+  const unseenOther = allCandidates.filter(m => !seenSet.has(m.q) && !m.pyq);
+
+  const picked = [];
+  const pickedStems = new Set();
+  pickBalancedQuestions(unseenPyq, targetCount, picked, pickedStems, "Fresh Topic Mix");
+  if (picked.length < targetCount) {
+    pickBalancedQuestions(unseenOther, targetCount, picked, pickedStems, "Fresh Topic Mix");
+  }
+  // If student exhausted the full bank across many retakes, cycle cleanly excluding immediately preceding attempt
+  if (picked.length < targetCount) {
+    const cyclePyq = allCandidates.filter(m => !lastAttSet.has(m.q) && !pickedStems.has(m.q) && m.pyq);
+    const cycleOther = allCandidates.filter(m => !lastAttSet.has(m.q) && !pickedStems.has(m.q) && !m.pyq);
+    pickBalancedQuestions(cyclePyq, targetCount, picked, pickedStems, "PYQ Cycle Retake");
+    pickBalancedQuestions(cycleOther, targetCount, picked, pickedStems, "Topic Cycle Retake");
+  }
+
+  const finalQs = picked.length > 0 ? picked : (baseTest.questions || []).map((q, i) => ({ ...q, num: i + 1 }));
+  return {
+    ...baseTest,
+    title: `${baseTest.title} · Retake #${retakeNum}`,
+    scope: `${baseTest.scope || ""} · Fresh Unseen PYQs & Topic Mix`,
+    is_retake: true,
+    retake_num: retakeNum,
+    questions: finalQs.map((q, idx) => ({ ...q, num: idx + 1 }))
+  };
+}
+
 function renderQuizzes() {
-  const quizzes = Object.values(APP_DATA.daily_quizzes || {});
-  document.getElementById("quizzesPageTitle").textContent = `Daily Practice Quizzes (${quizzes.length})`;
+  const quizzes = getAllQuizzesList();
+  document.getElementById("quizzesPageTitle").textContent = `Level-Calibrated Practice Quizzes (${quizzes.length})`;
   const grid = document.getElementById("quizzesGrid");
   grid.innerHTML = quizzes.map(qz => {
     const att = state.attempts[qz.id];
+    const lowScore = att && att.score < 10;
     return `
-      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;${lowScore ? 'border-color:var(--rose-bd);background:var(--rose-bg);' : ''}">
         <div>
           <div class="row-between" style="margin-bottom:8px;">
-            <span class="badge b-blue">Day ${qz.day} · ${escHtml(qz.date)}</span>
-            ${att ? `<span class="badge b-green-soft">${att.score}/${att.total} (${att.pct}%)</span>` : `<span class="badge b-slate">Pending</span>`}
+            <span class="badge b-blue">${qz.is_custom ? 'Custom Quiz' : `Day ${qz.day} · ${escHtml(qz.date)}`}</span>
+            ${att ? `<span class="badge ${lowScore ? 'b-rose-soft' : 'b-green-soft'}">${att.score}/${att.total} (${att.pct}%)${lowScore ? ' · Score < 10' : ''}</span>` : `<span class="badge b-slate">Pending</span>`}
           </div>
-          <h3 style="margin:0;font-size:14.5px;font-weight:800;">${escHtml(qz.title)}</h3>
-          <p style="margin:6px 0;font-size:12px;color:var(--muted);">${escHtml(qz.scope)}</p>
-          <div style="font-size:11.5px;font-weight:700;color:var(--ink-2);">15 MCQs · 15 Mins</div>
+          <h3 style="margin:0;font-size:clamp(15.5px, 4vw, 17px);font-weight:800;">${escHtml(qz.title)}</h3>
+          <p style="margin:6px 0;font-size:clamp(13px, 3.5vw, 14px);color:var(--muted);">${escHtml(qz.scope)}</p>
+          <div style="font-size:12.5px;font-weight:700;color:var(--ink-2);">${(qz.questions || []).length} MCQs · ${qz.duration_mins || 15} Mins</div>
+          ${lowScore ? `<div style="margin-top:6px;font-size:12.5px;font-weight:700;color:var(--rose);">Score below 10 — Retake Quiz for a fresh set of PYQs!</div>` : ""}
         </div>
         <div class="row-between" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
           <button data-preview="${qz.id}" class="preview-key-btn btn btn-outline btn-sm">${att ? "View Report" : "Answer Key"}</button>
-          <button data-start="${qz.id}" class="start-test-btn btn btn-primary btn-sm">${att ? "Retake Quiz" : "Start Quiz"}</button>
+          <button data-start="${qz.id}" class="start-test-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-primary'} btn-sm">${att ? "🔄 Retake Quiz" : "Start Quiz"}</button>
         </div>
       </div>`;
   }).join("");
@@ -2327,8 +2662,9 @@ function renderExams() {
 
 // --- TEST RUNNER ---
 function startTest(testId) {
-  const test = getTestById(testId);
-  if (!test) return;
+  const baseTest = getTestById(testId);
+  if (!baseTest) return;
+  const test = (!baseTest.is_full_exam && Boolean(state.attempts[testId])) ? buildDistinctRetakeTest(baseTest) : baseTest;
   stopTimer(); stopTopicTimer();
   state.runner = {
     testId, test, idx: 0, answers: {}, marked: {}, sectionFilter: "All",
@@ -2336,9 +2672,9 @@ function startTest(testId) {
   };
   hideAllViews();
   document.getElementById("view-runner").classList.remove("hidden");
-  document.getElementById("runnerTypeBadge").textContent = test.is_full_exam ? "90-Min Full Exam" : "15-Min Daily Quiz";
+  document.getElementById("runnerTypeBadge").textContent = test.is_full_exam ? "90-Min Full Exam" : (test.is_retake ? `Retake #${test.retake_num} · Fresh PYQs` : "15-Min Daily Quiz");
   document.getElementById("runnerTitle").textContent = test.title;
-  document.getElementById("runnerScope").textContent = `${test.date} · ${test.time_slot || ""} · ${test.scope}`;
+  document.getElementById("runnerScope").textContent = `${test.date || ""} · ${test.time_slot || ""} · ${test.scope || ""}`;
   document.getElementById("pauseTimerBtn").textContent = "Pause";
 
   const secBar = document.getElementById("runnerSectionBar");
@@ -2425,12 +2761,17 @@ function finalizeTestSubmission() {
     else wrong++;
   });
   const elapsed = Math.max(1, r.totalSecs - Math.max(0, r.remainingSecs));
+  if (!r.test.is_full_exam) {
+    markQuestionsAsSeen(qs);
+    if (r.test.is_retake) state.quizRetakeCounts[r.testId] = r.test.retake_num || ((state.quizRetakeCounts[r.testId] || 0) + 1);
+  }
   state.attempts[r.testId] = {
     testId: r.testId, title: r.test.title, date: r.test.date,
     is_full_exam: Boolean(r.test.is_full_exam),
     score: correct, total: qs.length, correct, wrong, unanswered,
     pct: Math.round((correct / qs.length) * 100),
     timeTakenSecs: elapsed, answers: { ...r.answers },
+    questions: qs.map(q => ({ ...q })),
     submittedAt: new Date().toLocaleString()
   };
   saveState();
@@ -2440,15 +2781,31 @@ function finalizeTestSubmission() {
 }
 
 // --- DETAILED REPORT VIEW (NO HORIZONTAL TABLE SCROLL) ---
+function getReportTestSnapshot(testId) {
+  const base = getTestById(testId);
+  if (!base) return null;
+  const attempt = state.attempts[testId] || null;
+  if (attempt && Array.isArray(attempt.questions) && attempt.questions.length) {
+    return { ...base, title: attempt.title || base.title, questions: attempt.questions };
+  }
+  return base;
+}
+
 function openReport(testId) {
   stopTimer(); stopTopicTimer();
   state.reportTestId = testId;
   state.reportFilter = "all";
-  const test = getTestById(testId);
+  const test = getReportTestSnapshot(testId);
   if (!test) return;
   const attempt = state.attempts[testId] || null;
   hideAllViews();
   document.getElementById("view-report").classList.remove("hidden");
+
+  const lowScore = Boolean(attempt && !test.is_full_exam && attempt.score < 10);
+  const retakeBtn = document.getElementById("retakeFromReportBtn");
+  if (retakeBtn) {
+    retakeBtn.textContent = !test.is_full_exam ? (lowScore ? "🔄 Retake Quiz (Score < 10)" : "🔄 Retake Quiz (Fresh Qs)") : "Retake Full Exam";
+  }
 
   const sumCard = document.getElementById("reportSummaryCard");
   if (attempt) {
@@ -2458,22 +2815,32 @@ function openReport(testId) {
       <div class="row-between">
         <div>
           <span class="badge ${gCls}">${grade}</span>
-          <h2 style="margin:8px 0 4px;font-size:19px;font-weight:800;">${escHtml(test.title)}</h2>
-          <p style="margin:0 0 3px;font-size:12.5px;font-weight:700;color:var(--primary);">Student: ${escHtml(state.studentName)} · ${escHtml(APP_DATA.label)}</p>
-          <p style="margin:0;font-size:12px;color:var(--muted);">${escHtml(test.date)} · Time: ${formatTime(attempt.timeTakenSecs)}</p>
+          <h2 style="margin:8px 0 4px;font-size:clamp(18px, 4.5vw, 21px);font-weight:800;">${escHtml(test.title)}</h2>
+          <p style="margin:0 0 3px;font-size:13.5px;font-weight:700;color:var(--primary);">Student: ${escHtml(state.studentName)} · ${escHtml(APP_DATA.label)}</p>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">${escHtml(test.date || "")} · Time: ${formatTime(attempt.timeTakenSecs)}</p>
         </div>
         <div style="background:#172554;color:#fff;padding:12px 18px;border-radius:14px;text-align:center;">
           <div style="font-size:24px;font-weight:800;">${attempt.score} / ${attempt.total}</div>
           <div style="font-size:12px;color:#bfdbfe;font-weight:600;">Score (${attempt.pct}%)</div>
         </div>
       </div>
+      ${lowScore ? `
+        <div class="retake-callout" style="margin-top:12px;">
+          <div>
+            <strong style="color:var(--rose);">Score is below 10 (${attempt.score}/${attempt.total}) — Retake Recommended!</strong>
+            <div style="font-size:13px;margin-top:2px;">Tap Retake Quiz to solve a fresh set of unseen PYQs &amp; syllabus questions.</div>
+          </div>
+          <button id="inlineLowScoreRetakeBtn" class="btn btn-rose-soft">🔄 Retake Quiz (Fresh PYQs)</button>
+        </div>` : ""}
       <div class="grid-3" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);text-align:center;">
-        <div style="background:var(--emerald-bg);border:1px solid var(--emerald-bd);border-radius:12px;padding:9px;"><div style="font-size:19px;font-weight:800;color:#059669;">${attempt.correct}</div><div style="font-size:11.5px;font-weight:700;">Correct</div></div>
-        <div style="background:var(--rose-bg);border:1px solid var(--rose-bd);border-radius:12px;padding:9px;"><div style="font-size:19px;font-weight:800;color:#be123c;">${attempt.wrong}</div><div style="font-size:11.5px;font-weight:700;">Wrong</div></div>
-        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:9px;"><div style="font-size:19px;font-weight:800;">${attempt.unanswered}</div><div style="font-size:11.5px;font-weight:700;color:var(--muted);">Unanswered</div></div>
+        <div style="background:var(--emerald-bg);border:1px solid var(--emerald-bd);border-radius:12px;padding:9px;"><div style="font-size:19px;font-weight:800;color:#059669;">${attempt.correct}</div><div style="font-size:12px;font-weight:700;">Correct</div></div>
+        <div style="background:var(--rose-bg);border:1px solid var(--rose-bd);border-radius:12px;padding:9px;"><div style="font-size:19px;font-weight:800;color:#be123c;">${attempt.wrong}</div><div style="font-size:12px;font-weight:700;">Wrong</div></div>
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:9px;"><div style="font-size:19px;font-weight:800;">${attempt.unanswered}</div><div style="font-size:12px;font-weight:700;color:var(--muted);">Unanswered</div></div>
       </div>`;
+    const inlineBtn = document.getElementById("inlineLowScoreRetakeBtn");
+    if (inlineBtn) inlineBtn.addEventListener("click", () => startTest(testId));
   } else {
-    sumCard.innerHTML = `<span class="badge b-indigo">Complete Answer Key Preview</span><h2 style="margin:8px 0 4px;font-size:19px;font-weight:800;">${escHtml(test.title)}</h2><p style="margin:0;font-size:13px;color:var(--muted);">${test.questions.length} MCQs · Start the timed test to record your personal score.</p>`;
+    sumCard.innerHTML = `<span class="badge b-indigo">Complete Answer Key Preview</span><h2 style="margin:8px 0 4px;font-size:19px;font-weight:800;">${escHtml(test.title)}</h2><p style="margin:0;font-size:13.5px;color:var(--muted);">${test.questions.length} MCQs · Start the timed test to record your personal score.</p>`;
   }
 
   const bySub = {};
@@ -2507,7 +2874,8 @@ function openReport(testId) {
 }
 
 function renderReportQuestions() {
-  const test = getTestById(state.reportTestId);
+  const test = getReportTestSnapshot(state.reportTestId);
+  if (!test) return;
   const attempt = state.attempts[state.reportTestId] || null;
   const list = document.getElementById("reportQuestionsList");
   const items = test.questions.map((q, i) => {
@@ -2530,13 +2898,13 @@ function renderReportQuestions() {
     return `
       <div class="card print-break">
         <div class="row-between" style="padding-bottom:8px;border-bottom:1px solid var(--border);">
-          <div class="row"><strong style="color:var(--primary);">Q${q.num}</strong><span class="badge b-indigo">${escHtml(q.subject)}</span><span class="badge b-slate">${escHtml(q.topic)}</span></div>
+          <div class="row"><strong style="color:var(--primary);">Q${q.num}</strong><span class="badge b-indigo">${escHtml(q.subject)}</span><span class="badge b-slate">${escHtml(q.topic)}</span>${q.pyq ? `<span class="badge b-amber">PYQ</span>` : ""}</div>
           ${badge}
         </div>
-        <p class="math-font" style="margin:10px 0 6px;font-size:14.5px;font-weight:700;">${escHtml(q.q)}</p>
+        <p class="math-font" style="margin:10px 0 6px;font-size:clamp(15px, 4vw, 17px);font-weight:700;color:var(--ink);line-height:1.55;">${escHtml(q.q)}</p>
         ${q.svg ? `<div>${q.svg}</div>` : ""}
         <div class="rep-opt-grid">${optsHtml}</div>
-        <div style="margin-top:8px;padding:9px 11px;background:var(--blue-bg);border:1px solid var(--blue-bd);border-radius:10px;font-size:12.5px;">
+        <div style="margin-top:8px;padding:10px 12px;background:var(--blue-bg);border:1px solid var(--blue-bd);border-radius:10px;font-size:clamp(13.5px, 3.6vw, 15px);color:var(--ink);line-height:1.58;">
           <strong style="color:var(--primary);">Explanation:</strong> <span class="math-font">${escHtml(q.exp)}</span>
         </div>
       </div>`;
@@ -2548,7 +2916,7 @@ function renderReportsDashboard() {
   const allAttempts = Object.values(state.attempts);
   const quizAttempts = allAttempts.filter(a => !a.is_full_exam);
   const examAttempts = allAttempts.filter(a => a.is_full_exam);
-  const totalQuizzes = Object.keys(APP_DATA.daily_quizzes || {}).length;
+  const totalQuizzes = getAllQuizzesList().length;
   const totalCorrect = allAttempts.reduce((s, a) => s + a.correct, 0);
   const totalQs = allAttempts.reduce((s, a) => s + a.total, 0);
   const avgAcc = totalQs > 0 ? Math.round((totalCorrect / totalQs) * 100) : 0;
@@ -2564,22 +2932,29 @@ function renderReportsDashboard() {
   if (allAttempts.length === 0) {
     attList.innerHTML = `<div style="padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);font-size:12.5px;color:var(--muted);text-align:center;">No tests submitted yet.</div>`;
   } else {
-    attList.innerHTML = allAttempts.map(a => `
-      <div class="row-between" style="padding:9px 11px;border:1px solid var(--border);border-radius:12px;">
+    attList.innerHTML = allAttempts.map(a => {
+      const lowScore = !a.is_full_exam && a.score < 10;
+      return `
+      <div class="row-between" style="padding:9px 11px;border:1px solid ${lowScore ? 'var(--rose-bd)' : 'var(--border)'};border-radius:12px;background:${lowScore ? 'var(--rose-bg)' : 'var(--surface)'};">
         <div>
-          <div style="font-size:13px;font-weight:700;">${escHtml(a.title)}</div>
-          <div style="font-size:11.5px;color:var(--muted);">${escHtml(a.date)} · Score: <strong style="color:#059669;">${a.score}/${a.total} (${a.pct}%)</strong></div>
+          <div style="font-size:13.5px;font-weight:700;">${escHtml(a.title)}</div>
+          <div style="font-size:12px;color:var(--muted);">${escHtml(a.date || "")} · Score: <strong style="color:${lowScore ? 'var(--rose)' : 'var(--emerald)'};">${a.score}/${a.total} (${a.pct}%)</strong>${lowScore ? ' · Score < 10' : ''}</div>
         </div>
-        <button data-report="${a.testId}" class="dash-report-btn btn btn-primary btn-sm">Report</button>
-      </div>`).join("");
+        <div class="row">
+          ${lowScore ? `<button data-retake="${a.testId}" class="dash-retake-btn btn btn-rose-soft btn-sm">🔄 Retake Quiz</button>` : ""}
+          <button data-report="${a.testId}" class="dash-report-btn btn btn-primary btn-sm">Report</button>
+        </div>
+      </div>`;
+    }).join("");
     attList.querySelectorAll(".dash-report-btn").forEach(b => b.addEventListener("click", () => openReport(b.dataset.report)));
+    attList.querySelectorAll(".dash-retake-btn").forEach(b => b.addEventListener("click", () => startTest(b.dataset.retake)));
   }
 
   const palette = ["#1e3a8a", "#2563eb", "#059669", "#0d9488", "#d97706", "#7c3aed", "#db2777"];
   const subNames = Array.from(new Set((APP_DATA.syllabus || []).map(x => x.subject)));
   const stats = Object.fromEntries(subNames.map(s => [s, { c: 0, t: 0 }]));
   allAttempts.forEach(a => {
-    const test = getTestById(a.testId);
+    const test = getReportTestSnapshot(a.testId);
     if (!test) return;
     test.questions.forEach((q, i) => {
       if (!stats[q.subject]) stats[q.subject] = { c: 0, t: 0 };
@@ -2652,7 +3027,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("backFromDayBtn").addEventListener("click", () => showTab("plan"));
   document.getElementById("prevDayNavBtn").addEventListener("click", () => { if (state.activeDayNum > 1) openDayDetail(state.activeDayNum - 1); });
-  document.getElementById("nextDayNavBtn").addEventListener("click", () => { if (state.activeDayNum < 24) openDayDetail(state.activeDayNum + 1); });
+  document.getElementById("nextDayNavBtn").addEventListener("click", () => {
+    const totalDays = (APP_DATA && Array.isArray(APP_DATA.schedule) && APP_DATA.schedule.length) ? APP_DATA.schedule.length : 15;
+    if (state.activeDayNum < totalDays) openDayDetail(state.activeDayNum + 1);
+  });
 
   document.getElementById("doubtSearchBtn").addEventListener("click", runOfflineDoubtSolver);
   document.getElementById("doubtQueryInput").addEventListener("keydown", e => { if (e.key === "Enter") runOfflineDoubtSolver(); });
@@ -2738,7 +3116,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("exportProgressBtn").addEventListener("click", () => {
-    const payload = { classId: currentClassId, studentId: currentStudentId, studentName: state.studentName, slotsChecked: state.slotsChecked, topicsDone: state.topicsDone, revisionsDone: state.revisionsDone, attempts: state.attempts, doubts: state.doubts, namazConfig: state.namazConfig, customPlanMap: state.customPlanMap };
+    const payload = { classId: currentClassId, studentId: currentStudentId, studentName: state.studentName, slotsChecked: state.slotsChecked, topicsDone: state.topicsDone, revisionsDone: state.revisionsDone, attempts: state.attempts, seenQuizQs: state.seenQuizQs, quizRetakeCounts: state.quizRetakeCounts, doubts: state.doubts, namazConfig: state.namazConfig, customPlanMap: state.customPlanMap };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -2757,6 +3135,8 @@ document.addEventListener("DOMContentLoaded", () => {
         state.topicsDone = p.topicsDone || {};
         state.revisionsDone = p.revisionsDone || {};
         state.attempts = p.attempts || {};
+        state.seenQuizQs = Array.isArray(p.seenQuizQs) ? p.seenQuizQs : [];
+        state.quizRetakeCounts = p.quizRetakeCounts || {};
         state.doubts = Array.isArray(p.doubts) ? p.doubts : [];
         if (p.namazConfig) state.namazConfig = p.namazConfig;
         if (p.customPlanMap) state.customPlanMap = p.customPlanMap;
@@ -2771,7 +3151,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("resetProgressBtn").addEventListener("click", () => {
     openModal("Reset Saved Progress?", `<p>This clears checked slots, topics, revisions, doubts, and test attempts for <strong>${escHtml(state.studentName)}</strong>.</p>`, "Reset Everything", () => {
-      state.slotsChecked = {}; state.topicsDone = {}; state.revisionsDone = {}; state.attempts = {}; state.doubts = [];
+      state.slotsChecked = {}; state.topicsDone = {}; state.revisionsDone = {}; state.attempts = {}; state.seenQuizQs = []; state.quizRetakeCounts = {}; state.doubts = [];
       saveState(); closeModal(); renderReportsDashboard(); updateProgressStats();
     });
   });
