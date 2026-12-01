@@ -24,12 +24,22 @@ jobs:
         with:
           gradle-version: '8.5'
 
+      - name: Ensure Gradle Wrapper and Grant Execute Permission
+        run: |
+          if [ ! -f "./gradlew" ] || [ ! -f "./gradle/wrapper/gradle-wrapper.jar" ]; then
+            gradle wrapper --gradle-version 8.5
+          fi
+          chmod +x gradlew
+
       - name: Build Offline Debug APK
-        run: gradle assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Report APK Size
+        run: ls -lh app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload APK to Actions Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: AMP-NTS-2026-Class8-Offline-APK
+          name: AMP-NTS-2026-App
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error

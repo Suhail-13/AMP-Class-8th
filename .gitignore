@@ -1,0 +1,13 @@
+# Build & IDE outputs
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+
+# Legacy Class 8 prebuilt binaries excluded from multi-class repo
+AMP-NTS-2026-Class8-Offline-APK/
+AMP-NTS-2026-Class8-Windows-EXE/
+desktop/node_modules/
+desktop/dist/
