@@ -69,13 +69,3 @@ jobs:
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: warn
-
-      - name: Deploy Release APK to Indus Appstore
-        if: env.INDUS_APP_STORE_API_TOKEN != ''
-        uses: indusappstore/appstore-release@v1
-        with:
-          operation_mode: 'deploy_only'
-          file_path: 'app/build/outputs/apk/release/app-release.apk'
-          file_type: 'apk'
-          auto_detect_package: 'true'
-          api_token: ${{ secrets.INDUS_APP_STORE_API_TOKEN }}
