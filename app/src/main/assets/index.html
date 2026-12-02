@@ -792,6 +792,20 @@
           <div id="attemptsList" class="stack-sm" style="max-height:290px; overflow-y:auto;"></div>
         </div>
       </div>
+
+      <div class="card stack-sm" id="tryTheseReportCard">
+        <div class="row-between">
+          <div>
+            <h3 style="margin:0 0 4px; font-size:15.5px; font-weight:800;">Try These Practice Report (Sequence-Ordered)</h3>
+            <p style="margin:0; font-size:12px; color:var(--muted);">Final score is calculated strictly from your latest choice per question (Subject → Topic → Q1–Q7).</p>
+          </div>
+          <div class="row">
+            <span id="tryTheseScoreBadge" class="badge b-indigo">Final Score: 0 / 0 (0%)</span>
+            <button type="button" id="toggleTryHistoryBtn" class="btn btn-outline btn-sm">View All Selected Answers / History</button>
+          </div>
+        </div>
+        <div id="tryTheseReportList" class="stack-sm"></div>
+      </div>
     </section>
 
     <!-- TEST RUNNER VIEW -->
@@ -942,6 +956,7 @@ let state = {
   topicsDone: {},
   revisionsDone: {},
   attempts: {},
+  tryThese: {},
   seenQuizQs: [],
   quizRetakeCounts: {},
   doubts: [],
@@ -957,6 +972,7 @@ let state = {
   reportTestId: null,
   reportFilter: "all",
   reportMode: "key",
+  showTryHistory: false,
   doubtFilter: "all",
   revFilter: "all"
 };
@@ -1061,6 +1077,7 @@ function loadStudentState(classId, studentId, fallbackName) {
   state.topicsDone = {};
   state.revisionsDone = {};
   state.attempts = {};
+  state.tryThese = {};
   state.seenQuizQs = [];
   state.quizRetakeCounts = {};
   state.doubts = [];
@@ -1078,6 +1095,7 @@ function loadStudentState(classId, studentId, fallbackName) {
       state.topicsDone = p.topicsDone || {};
       state.revisionsDone = p.revisionsDone || {};
       state.attempts = p.attempts || {};
+      state.tryThese = (p.tryThese && typeof p.tryThese === "object") ? p.tryThese : {};
       state.seenQuizQs = Array.isArray(p.seenQuizQs) ? p.seenQuizQs : [];
       state.quizRetakeCounts = p.quizRetakeCounts || {};
       state.doubts = Array.isArray(p.doubts) ? p.doubts : [];
@@ -1097,6 +1115,7 @@ function saveState() {
       topicsDone: state.topicsDone,
       revisionsDone: state.revisionsDone,
       attempts: state.attempts,
+      tryThese: state.tryThese || {},
       seenQuizQs: (state.seenQuizQs || []).slice(-500),
       quizRetakeCounts: state.quizRetakeCounts || {},
       doubts: state.doubts,
@@ -1105,6 +1124,78 @@ function saveState() {
       strategyDismissed: state.strategyDismissed
     }));
   } catch (e) {}
+}
+
+function getTryTheseKey(topicId, qIdx) {
+  return `${topicId}::q_${Number(qIdx) + 1}`;
+}
+
+function getTryTheseRecord(topicId, qIdx) {
+  if (!state.tryThese || typeof state.tryThese !== "object") return null;
+  return state.tryThese[getTryTheseKey(topicId, qIdx)] || null;
+}
+
+function recordTryTheseSelection(topicId, qIdx, choiceIdx, ansIdx) {
+  if (!state.tryThese || typeof state.tryThese !== "object") state.tryThese = {};
+  const key = getTryTheseKey(topicId, qIdx);
+  const tp = (typeof getLessonById === "function" ? getLessonById(topicId) : null) || ((APP_DATA && APP_DATA.syllabus) || []).find(x => x.id === topicId) || null;
+  const mq = tp && Array.isArray(tp.mcqs) ? tp.mcqs[qIdx] : null;
+  const existing = state.tryThese[key] || {
+    key,
+    topicId,
+    subject: (tp && tp.subject) || "General",
+    topicTitle: (tp && tp.title) || topicId,
+    qNum: Number(qIdx) + 1,
+    qText: (mq && mq.q) || "",
+    options: (mq && Array.isArray(mq.options)) ? mq.options : [],
+    correctAns: Number(ansIdx),
+    finalChoice: Number(choiceIdx),
+    selectionHistory: []
+  };
+  const nowIso = new Date().toISOString();
+  existing.subject = (tp && tp.subject) || existing.subject || "General";
+  existing.topicTitle = (tp && tp.title) || existing.topicTitle || topicId;
+  existing.qNum = Number(qIdx) + 1;
+  if (mq && mq.q) existing.qText = mq.q;
+  if (mq && Array.isArray(mq.options)) existing.options = mq.options;
+  existing.correctAns = Number(ansIdx);
+  existing.finalChoice = Number(choiceIdx);
+  existing.updatedAt = nowIso;
+  if (!Array.isArray(existing.selectionHistory)) existing.selectionHistory = [];
+  existing.selectionHistory.push({
+    choice: Number(choiceIdx),
+    isCorrect: Number(choiceIdx) === Number(ansIdx),
+    timestamp: nowIso
+  });
+  state.tryThese[key] = existing;
+  saveState();
+  return existing;
+}
+
+function getOrderedTryTheseRecords() {
+  const entries = Object.values((state.tryThese && typeof state.tryThese === "object") ? state.tryThese : {})
+    .filter(r => r && typeof r.finalChoice === "number");
+  const syllabus = (APP_DATA && Array.isArray(APP_DATA.syllabus)) ? APP_DATA.syllabus : [];
+  const subjectOrder = new Map();
+  const topicOrder = new Map();
+  syllabus.forEach((tp, idx) => {
+    const sub = tp.subject || "General";
+    if (!subjectOrder.has(sub)) subjectOrder.set(sub, subjectOrder.size);
+    if (!topicOrder.has(tp.id)) topicOrder.set(tp.id, idx);
+  });
+  return entries.sort((a, b) => {
+    const sa = subjectOrder.has(a.subject) ? subjectOrder.get(a.subject) : 9999;
+    const sb = subjectOrder.has(b.subject) ? subjectOrder.get(b.subject) : 9999;
+    if (sa !== sb) return sa - sb;
+    const ta = topicOrder.has(a.topicId) ? topicOrder.get(a.topicId) : 9999;
+    const tb = topicOrder.has(b.topicId) ? topicOrder.get(b.topicId) : 9999;
+    if (ta !== tb) return ta - tb;
+    const subCmp = String(a.subject || "").localeCompare(String(b.subject || ""));
+    if (subCmp !== 0) return subCmp;
+    const topCmp = String(a.topicTitle || "").localeCompare(String(b.topicTitle || ""), undefined, { numeric: true });
+    if (topCmp !== 0) return topCmp;
+    return (Number(a.qNum) || 0) - (Number(b.qNum) || 0);
+  });
 }
 
 function loadThemePref() {
@@ -1997,11 +2088,15 @@ function renderTopicSixPartHtml(tp, prefixId, includeHeaderBlock) {
       <div class="stack-sm">
         ${mcqs.map((mq, idx) => {
           const qid = `${prefixId}_q_${idx}`;
+          const tryKey = getTryTheseKey(tp.id, idx);
+          const savedTry = getTryTheseRecord(tp.id, idx);
+          const hasSaved = Boolean(savedTry && typeof savedTry.finalChoice === "number");
+          const savedChoice = hasSaved ? Number(savedTry.finalChoice) : -1;
           const ansLetter = LETTERS[mq.ans] || "A";
           const ansText = (mq.options || [])[mq.ans] || "";
           return `
             <div class="try-q-card" data-try-card="${qid}">
-              <button type="button" class="try-q-trigger" data-reveal-ans="${qid}" aria-expanded="false">
+              <button type="button" class="try-q-trigger" data-reveal-ans="${qid}" aria-expanded="${hasSaved ? 'true' : 'false'}">
                 <div class="row-between" style="margin-bottom:4px;">
                   <span class="badge ${mq.pyq ? 'b-indigo' : 'b-amber'}">Q${idx + 1} · ${mq.pyq ? 'PYQ' : 'Topic Coverage'}</span>
                   <span style="font-size:12px;font-weight:700;color:var(--primary);">Tap question to reveal Answer</span>
@@ -2010,20 +2105,23 @@ function renderTopicSixPartHtml(tp, prefixId, includeHeaderBlock) {
               </button>
               ${mq.svg ? `<div class="svg-wrap">${mq.svg}</div>` : ""}
               <div style="display:grid;gap:6px;">
-                ${(mq.options || []).map((opt, oi) => `
-                  <button type="button" data-try-qid="${qid}" data-try-opt="${oi}" data-try-ans="${mq.ans}" class="btn btn-outline try-opt-btn math-font">
+                ${(mq.options || []).map((opt, oi) => {
+                  const pickCls = hasSaved ? (oi === savedChoice ? (savedChoice === mq.ans ? " picked-right" : " picked-wrong") : (oi === mq.ans ? " picked-right" : "")) : "";
+                  return `
+                  <button type="button" data-try-qid="${qid}" data-try-key="${escHtml(tryKey)}" data-topic-id="${escHtml(tp.id)}" data-q-idx="${idx}" data-try-opt="${oi}" data-try-ans="${mq.ans}" class="btn btn-outline try-opt-btn math-font${pickCls}">
                     <strong style="margin-right:6px;">${LETTERS[oi]}.</strong><span>${escHtml(opt)}</span>
-                  </button>`).join("")}
+                  </button>`;
+                }).join("")}
               </div>
               <div class="row-between">
                 <button type="button" class="btn btn-blue-soft btn-sm" data-reveal-ans="${qid}">Show / Hide Answer</button>
               </div>
-              <div id="try-ans-${qid}" class="try-ans-box hidden">
+              <div id="try-ans-${qid}" class="try-ans-box${hasSaved ? '' : ' hidden'}">
                 <div class="row-between">
                   <div>
                     <strong style="color:var(--emerald);">Answer: (${ansLetter})</strong>
                     <span class="math-font">${escHtml(ansText)}</span>
-                    <span id="try-pick-msg-${qid}" style="margin-left:6px;font-weight:800;"></span>
+                    <span id="try-pick-msg-${qid}" style="margin-left:6px;font-weight:800;${hasSaved ? `color:${savedChoice === mq.ans ? 'var(--emerald)' : 'var(--rose)'};` : ''}">${hasSaved ? (savedChoice === mq.ans ? '· Your Choice: Correct ✓' : `· Your Choice: ${LETTERS[savedChoice] || '?'} ✗`) : ''}</span>
                   </div>
                   <button type="button" class="btn btn-indigo btn-sm" data-toggle-exp="${qid}">Show Explanation</button>
                 </div>
@@ -2079,8 +2177,13 @@ function wireTopicInteractiveHandlers(rootEl, scopePrefix) {
   rootEl.querySelectorAll(`[data-try-qid^="${scopePrefix}"]`).forEach(btn => {
     btn.addEventListener("click", () => {
       const qid = btn.dataset.tryQid;
+      const topicId = btn.dataset.topicId;
+      const qIdx = Number(btn.dataset.qIdx);
       const oi = Number(btn.dataset.tryOpt);
       const ans = Number(btn.dataset.tryAns);
+      if (topicId && !Number.isNaN(qIdx)) {
+        recordTryTheseSelection(topicId, qIdx, oi, ans);
+      }
       rootEl.querySelectorAll(`[data-try-qid="${qid}"]`).forEach(b => {
         b.classList.remove("picked-right", "picked-wrong");
         const bOpt = Number(b.dataset.tryOpt);
@@ -3172,6 +3275,84 @@ function renderReportsDashboard() {
         <strong style="text-align:right;">${stats[sub].t > 0 ? pct + "%" : "—"}</strong>
       </div>`;
   }).join("");
+
+  renderTryTheseReport();
+}
+
+function renderTryTheseReport() {
+  const listEl = document.getElementById("tryTheseReportList");
+  const badgeEl = document.getElementById("tryTheseScoreBadge");
+  const toggleBtn = document.getElementById("toggleTryHistoryBtn");
+  if (!listEl || !badgeEl) return;
+
+  const records = getOrderedTryTheseRecords();
+  const totalAttempted = records.length;
+  const totalCorrect = records.filter(r => Number(r.finalChoice) === Number(r.correctAns)).length;
+  const accPct = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+
+  badgeEl.textContent = `Final Score: ${totalCorrect} / ${totalAttempted} (${accPct}%)`;
+  badgeEl.className = `badge ${totalAttempted === 0 ? 'b-slate' : (accPct >= 60 ? 'b-green-soft' : 'b-rose-soft')}`;
+
+  if (toggleBtn) {
+    toggleBtn.textContent = state.showTryHistory ? "Hide Selection History" : "View All Selected Answers / History";
+    toggleBtn.className = `btn btn-sm ${state.showTryHistory ? 'btn-indigo' : 'btn-outline'}`;
+  }
+
+  if (totalAttempted === 0) {
+    listEl.innerHTML = `<div style="padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);font-size:12.5px;color:var(--muted);text-align:center;">No "Try These" questions attempted yet. Open any topic in the Study Plan or Syllabus Browser and select an option to record your answer permanently.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = records.map(r => {
+    const fc = Number(r.finalChoice);
+    const ca = Number(r.correctAns);
+    const isRight = fc === ca;
+    const opts = Array.isArray(r.options) ? r.options : [];
+    const fcLetter = LETTERS[fc] || "?";
+    const caLetter = LETTERS[ca] || "?";
+    const fcText = opts[fc] != null ? opts[fc] : "";
+    const caText = opts[ca] != null ? opts[ca] : "";
+    const hist = Array.isArray(r.selectionHistory) ? r.selectionHistory : [];
+
+    const historyHtml = state.showTryHistory && hist.length > 0 ? `
+      <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px dashed var(--border);font-size:12px;">
+        <div style="font-weight:800;color:var(--ink-2);margin-bottom:4px;">All Selected Answers (${hist.length}):</div>
+        <div class="stack-xs" style="display:flex;flex-direction:column;gap:4px;">
+          ${hist.map((h, hi) => {
+            const hl = LETTERS[h.choice] || "?";
+            const ht = opts[h.choice] != null ? opts[h.choice] : "";
+            const ts = h.timestamp ? new Date(h.timestamp).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+            return `
+              <div class="row-between" style="gap:8px;">
+                <span class="math-font" style="color:${h.isCorrect ? 'var(--emerald)' : 'var(--rose)'};font-weight:700;">
+                  #${hi + 1}: (${hl}) ${escHtml(ht)} ${h.isCorrect ? '✓' : '✗'}
+                </span>
+                ${ts ? `<span style="color:var(--muted);font-size:11px;white-space:nowrap;">${escHtml(ts)}</span>` : ""}
+              </div>`;
+          }).join("")}
+        </div>
+      </div>` : "";
+
+    return `
+      <div style="padding:10px 12px;border-radius:12px;border:1px solid ${isRight ? 'var(--border)' : 'var(--rose-bd)'};background:${isRight ? 'var(--surface)' : 'var(--rose-bg)'};">
+        <div class="row-between" style="margin-bottom:4px;gap:6px;">
+          <div class="row" style="gap:6px;">
+            <span class="badge b-indigo">${escHtml(r.subject)}</span>
+            <span style="font-size:12.5px;font-weight:800;color:var(--ink);">${escHtml(r.topicTitle)} · Q${r.qNum}</span>
+          </div>
+          <div class="row" style="gap:6px;">
+            ${hist.length > 1 ? `<span class="badge b-slate">${hist.length} selections</span>` : ""}
+            <span class="badge ${isRight ? 'b-green-soft' : 'b-rose-soft'}">${isRight ? 'Final: Correct ✓' : 'Final: Wrong ✗'}</span>
+          </div>
+        </div>
+        ${r.qText ? `<div class="math-font" style="font-size:12.5px;color:var(--ink-2);margin-bottom:6px;">${escHtml(r.qText)}</div>` : ""}
+        <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;">
+          <span class="math-font"><strong style="color:${isRight ? 'var(--emerald)' : 'var(--rose)'};">Final Choice: (${fcLetter})</strong> ${escHtml(fcText)}</span>
+          <span class="math-font"><strong style="color:var(--emerald);">Correct Answer: (${caLetter})</strong> ${escHtml(caText)}</span>
+        </div>
+        ${historyHtml}
+      </div>`;
+  }).join("");
 }
 
 // --- EVENT WIRING ---
@@ -3323,8 +3504,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  document.getElementById("toggleTryHistoryBtn").addEventListener("click", () => {
+    state.showTryHistory = !state.showTryHistory;
+    renderTryTheseReport();
+  });
+
   document.getElementById("exportProgressBtn").addEventListener("click", () => {
-    const payload = { classId: currentClassId, studentId: currentStudentId, studentName: state.studentName, slotsChecked: state.slotsChecked, topicsDone: state.topicsDone, revisionsDone: state.revisionsDone, attempts: state.attempts, seenQuizQs: state.seenQuizQs, quizRetakeCounts: state.quizRetakeCounts, doubts: state.doubts, namazConfig: state.namazConfig, customPlanMap: state.customPlanMap };
+    const payload = { classId: currentClassId, studentId: currentStudentId, studentName: state.studentName, slotsChecked: state.slotsChecked, topicsDone: state.topicsDone, revisionsDone: state.revisionsDone, attempts: state.attempts, tryThese: state.tryThese || {}, seenQuizQs: state.seenQuizQs, quizRetakeCounts: state.quizRetakeCounts, doubts: state.doubts, namazConfig: state.namazConfig, customPlanMap: state.customPlanMap };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -3343,6 +3529,7 @@ document.addEventListener("DOMContentLoaded", () => {
         state.topicsDone = p.topicsDone || {};
         state.revisionsDone = p.revisionsDone || {};
         state.attempts = p.attempts || {};
+        state.tryThese = (p.tryThese && typeof p.tryThese === "object") ? p.tryThese : {};
         state.seenQuizQs = Array.isArray(p.seenQuizQs) ? p.seenQuizQs : [];
         state.quizRetakeCounts = p.quizRetakeCounts || {};
         state.doubts = Array.isArray(p.doubts) ? p.doubts : [];
@@ -3358,8 +3545,8 @@ document.addEventListener("DOMContentLoaded", () => {
     e.target.value = "";
   });
   document.getElementById("resetProgressBtn").addEventListener("click", () => {
-    openModal("Reset Saved Progress?", `<p>This clears checked slots, topics, revisions, doubts, and test attempts for <strong>${escHtml(state.studentName)}</strong>.</p>`, "Reset Everything", () => {
-      state.slotsChecked = {}; state.topicsDone = {}; state.revisionsDone = {}; state.attempts = {}; state.seenQuizQs = []; state.quizRetakeCounts = {}; state.doubts = [];
+    openModal("Reset Saved Progress?", `<p>This clears checked slots, topics, Try These answers, revisions, doubts, and test attempts for <strong>${escHtml(state.studentName)}</strong>.</p>`, "Reset Everything", () => {
+      state.slotsChecked = {}; state.topicsDone = {}; state.revisionsDone = {}; state.attempts = {}; state.tryThese = {}; state.seenQuizQs = []; state.quizRetakeCounts = {}; state.doubts = [];
       saveState(); closeModal(); renderReportsDashboard(); updateProgressStats();
     });
   });
