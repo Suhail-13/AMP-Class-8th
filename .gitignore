@@ -5,6 +5,7 @@ app/build/
 local.properties
 .idea/
 *.iml
+*.jks
 
 # Legacy Class 8 prebuilt binaries excluded from multi-class repo
 AMP-NTS-2026-Class8-Offline-APK/

@@ -319,6 +319,30 @@
       background: var(--rose-bg); color: var(--ink);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
+    .svg-wrap svg {
+      max-width: 100%; height: auto; display: block; margin: 6px 0;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 6px;
+    }
+    .ak-card {
+      padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--surface); display: flex; flex-direction: column; gap: 8px;
+    }
+    .ak-compare {
+      display: grid; grid-template-columns: 1fr; gap: 8px;
+    }
+    @media (min-width: 640px) { .ak-compare { grid-template-columns: 1fr 1fr; } }
+    .ak-pill {
+      padding: 8px 11px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); font-size: clamp(13.5px, 3.6vw, 15px); line-height: 1.45;
+    }
+    .ak-pill.right { background: var(--emerald-bg); border-color: var(--emerald-bd); }
+    .ak-pill.wrong { background: var(--rose-bg); border-color: var(--rose-bd); }
+    .rev-chip-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .rev-chip {
+      padding: 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid var(--blue-bd); background: var(--surface); color: var(--primary); cursor: pointer;
+    }
+    .rev-chip:hover { background: var(--blue-bg); }
 
     /* Test Runner Layout */
     .runner-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -721,13 +745,20 @@
       <div id="quizzesGrid" class="grid-3"></div>
     </section>
 
-    <!-- TAB 5: FULL EXAMS -->
+    <!-- TAB 5: FULL EXAMS & OFFICIAL SAMPLE PAPERS -->
     <section id="tab-exams" class="hidden stack">
       <div>
-        <h2 style="margin:0; font-size:19px; font-weight:800;">3 Full 90-Minute Entrance Exams (9:00 PM – 10:30 PM)</h2>
+        <h2 style="margin:0; font-size:19px; font-weight:800;">3 Scheduled Cumulative Mock Exams (9:00 PM – 10:30 PM)</h2>
         <p style="margin:4px 0 0; font-size:13px; color:var(--muted);" id="examsPageSub">100 MCQs · 100 Marks · 90 Minutes · Zero Negative Marking.</p>
       </div>
       <div id="examsGrid" class="grid-3"></div>
+      <div class="stack-sm" style="margin-top:6px;">
+        <div>
+          <h3 style="margin:0; font-size:17.5px; font-weight:800;">Official Past Sample Papers (2020–2025 PDFs)</h3>
+          <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Complete authentic previous-year papers extracted from <code>sample_papers/</code> with verified Answer Keys &amp; Step-by-Step Solutions.</p>
+        </div>
+        <div id="samplePapersGrid" class="grid-3"></div>
+      </div>
     </section>
 
     <!-- TAB 6: REPORTS & OFFLINE BACKUP -->
@@ -843,7 +874,10 @@
       </div>
       <div class="stack-sm">
         <div class="row-between no-print">
-          <h3 style="margin:0; font-size:15.5px; font-weight:800;">Question-by-Question Report</h3>
+          <div class="row" id="reportModeBtns">
+            <button data-rmode="key" class="pill-btn active">🗝️ Answer Key (Selected vs Correct)</button>
+            <button data-rmode="full" class="pill-btn">📝 Step-by-Step Explanations</button>
+          </div>
           <div class="row" id="reportFilters">
             <button data-rf="all" class="pill-btn active">All</button>
             <button data-rf="wrong" class="pill-btn">Wrong</button>
@@ -922,6 +956,7 @@ let state = {
   runner: null,
   reportTestId: null,
   reportFilter: "all",
+  reportMode: "key",
   doubtFilter: "all",
   revFilter: "all"
 };
@@ -1230,7 +1265,7 @@ function renderHeroSlots() {
   const revQuizPill = `
     <div class="slot-pill">
       <div class="slot-pill-t" style="color:#6ee7b7;">End-of-Day Flow</div>
-      <div class="slot-pill-d">Daily Revision Plan → ${currentClassId === "class8" ? "15-Min Daily Quiz" : "Two 15-Q Quizzes"}</div>
+      <div class="slot-pill-d">Daily Revision Plan → ${currentClassId === "ug" ? "2 Compulsory Daily Quizzes" : "15-Min Daily Quiz"}</div>
     </div>`;
   grid.innerHTML = baseHtml + revQuizPill;
 }
@@ -1634,13 +1669,37 @@ function getCustomQuizzesDict() {
   return out;
 }
 
+function getSamplePapersDict() {
+  if (!APP_DATA || !APP_DATA.sample_papers) return {};
+  const raw = APP_DATA.sample_papers;
+  const out = {};
+  const list = Array.isArray(raw) ? raw : Object.entries(raw).map(([k, v]) => ({ id: (v && v.id) || (v && v.paperId) || k, ...v }));
+  list.forEach((p, idx) => {
+    if (!p || !Array.isArray(p.questions) || !p.questions.length) return;
+    const id = p.id || p.paperId || ("sample_paper_" + (idx + 1));
+    out[id] = {
+      id,
+      date: p.year ? `Official ${p.year}` : "Official Paper",
+      title: p.title || id,
+      scope: `Complete Official ${p.year || ""} Question Paper (${p.questions.length} MCQs · ${p.sourcePdf || "sample_papers"})`,
+      time_slot: "Self-Timed / 90 Mins",
+      duration_mins: p.questions.length >= 80 ? 90 : (p.questions.length >= 50 ? 60 : 40),
+      is_full_exam: true,
+      is_sample_paper: true,
+      level: currentClassId,
+      questions: p.questions.map((m, mi) => ({ ...m, num: m.num || (mi + 1), pyq: true }))
+    };
+  });
+  return out;
+}
+
 function getAllQuizzesList() {
   return [...Object.values((APP_DATA && APP_DATA.daily_quizzes) || {}), ...Object.values(getCustomQuizzesDict())];
 }
 
 function getTestById(id) {
   if (!APP_DATA) return null;
-  return (APP_DATA.daily_quizzes && APP_DATA.daily_quizzes[id]) || getCustomQuizzesDict()[id] || (APP_DATA.full_exams && APP_DATA.full_exams[id]) || null;
+  return (APP_DATA.daily_quizzes && APP_DATA.daily_quizzes[id]) || getCustomQuizzesDict()[id] || (APP_DATA.full_exams && APP_DATA.full_exams[id]) || getSamplePapersDict()[id] || null;
 }
 
 function updateProgressStats() {
@@ -1648,7 +1707,7 @@ function updateProgressStats() {
   const slotsPerDay = getActiveTimeSlotsList().length;
   const totalSlots = APP_DATA.schedule.filter(d => d.type !== "exam_day").length * slotsPerDay;
   const doneSlots = Object.values(state.slotsChecked).filter(Boolean).length;
-  const totalTests = getAllQuizzesList().length + Object.keys(APP_DATA.full_exams || {}).length;
+  const totalTests = getAllQuizzesList().length + Object.keys(APP_DATA.full_exams || {}).length + Object.keys(getSamplePapersDict()).length;
   const doneTests = Object.keys(state.attempts).length;
   const pct = totalSlots > 0 ? Math.min(100, Math.round((doneSlots / totalSlots) * 100)) : 0;
   document.getElementById("overallProgressText").textContent = pct + "%";
@@ -1706,6 +1765,12 @@ function renderScheduleGrid() {
             </label>`;
         }).join("");
 
+    const quiz1Id = `quiz_day_${d.day}`;
+    const quiz2Id = (APP_DATA.daily_quizzes && APP_DATA.daily_quizzes[`quiz_day_${d.day}_b`]) ? `quiz_day_${d.day}_b` : null;
+    const att1 = state.attempts[quiz1Id] || null;
+    const att2 = quiz2Id ? (state.attempts[quiz2Id] || null) : null;
+    const revObj = (APP_DATA.dailyRevisions && APP_DATA.dailyRevisions[`day_${d.day}`]) || null;
+
     let footerHtml = "";
     if (isExamDay) {
       footerHtml = `
@@ -1716,21 +1781,25 @@ function renderScheduleGrid() {
     } else if (isExam) {
       footerHtml = `
         <div class="row-between" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--blue-bd);">
-          <button data-open-day="${d.day}" class="open-day-btn btn btn-blue-soft btn-sm">📖 Study Notes (${doneMods}/${totalMods})</button>
+          <button data-open-day="${d.day}" class="open-day-btn btn btn-blue-soft btn-sm">📖 Study + Cumulative Revision (${doneMods}/${totalMods})</button>
           <div class="row">
-            ${attempt ? `<button data-report="${testId}" class="open-report-btn btn btn-green-soft btn-sm">Report (${attempt.score}/100)</button>` : ""}
+            ${revDone ? `<span class="badge b-green-soft">Cum. Rev ✓</span>` : `<span class="badge b-amber">Same-Day Rev</span>`}
+            ${attempt ? `<button data-report="${testId}" class="open-report-btn btn btn-green-soft btn-sm">Exam (${attempt.score}/100)</button>` : ""}
             <button data-start="${testId}" class="start-test-btn btn btn-primary btn-sm">${attempt ? "Retake Exam" : "90-Min Exam"}</button>
+            ${quiz2Id ? `<button data-start="${quiz1Id}" class="start-test-btn btn ${att1 && att1.score < 10 ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${att1 ? `Q1 ${att1.score}/15 · 🔄` : "Quiz 1"}</button><button data-start="${quiz2Id}" class="start-test-btn btn ${att2 && att2.score < 10 ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${att2 ? `Q2 ${att2.score}/15 · 🔄` : "Quiz 2"}</button>` : ""}
           </div>
         </div>`;
     } else {
-      const lowScore = attempt && attempt.score < 10;
+      const low1 = att1 && att1.score < 10;
+      const low2 = att2 && att2.score < 10;
       footerHtml = `
         <div class="row-between" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
           <button data-open-day="${d.day}" class="open-day-btn btn btn-blue-soft btn-sm">📖 Study + Revision (${doneMods}/${totalMods})</button>
           <div class="row">
             ${revDone ? `<span class="badge b-green-soft">Rev ✓</span>` : ""}
-            ${attempt ? `<button data-report="${testId}" class="open-report-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-green-soft'} btn-sm">${attempt.score}/15${lowScore ? ' · Low' : ''}</button>` : ""}
-            <button data-start="${testId}" class="start-test-btn btn ${lowScore ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${attempt ? (lowScore ? "🔄 Retake Quiz" : "Retake Quiz") : "Daily Quiz"}</button>
+            ${att1 ? `<button data-report="${quiz1Id}" class="open-report-btn btn ${low1 ? 'btn-rose-soft' : 'btn-green-soft'} btn-sm">${quiz2Id ? 'Q1: ' : ''}${att1.score}/15${low1 ? ' · <10' : ''}</button>` : ""}
+            <button data-start="${quiz1Id}" class="start-test-btn btn ${low1 ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${att1 ? (low1 ? "🔄 Retake Q1" : "Retake Q1") : (quiz2Id ? "Quiz 1" : "Daily Quiz")}</button>
+            ${quiz2Id ? `${att2 ? `<button data-report="${quiz2Id}" class="open-report-btn btn ${low2 ? 'btn-rose-soft' : 'btn-green-soft'} btn-sm">Q2: ${att2.score}/15${low2 ? ' · <10' : ''}</button>` : ""}<button data-start="${quiz2Id}" class="start-test-btn btn ${low2 ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${att2 ? (low2 ? "🔄 Retake Q2" : "Retake Q2") : "Quiz 2"}</button>` : ""}
           </div>
         </div>`;
     }
@@ -1889,7 +1958,7 @@ function renderTopicSixPartHtml(tp, prefixId, includeHeaderBlock) {
   const extraPts = pts.filter((p, i) => !(i === 0 && p && p.trim() === summaryStr));
   const fms = Array.isArray(tp.formulas) ? tp.formulas : (tp.formulas ? [tp.formulas] : []);
   const exs = Array.isArray(tp.examples) ? tp.examples : [];
-  const mcqs = (Array.isArray(tp.mcqs) ? tp.mcqs : []).slice(0, 7);
+  const mcqs = Array.isArray(tp.mcqs) ? tp.mcqs : [];
   const pyqLine = tp.pyqSubtitle || tp.pyqNote || `Last Year (2025) PYQs: ${tp.lastYearPyqCount || 0} · Total PYQs (2020–2025): ${tp.pyqHits || 0}`;
 
   const pyqCountInMcqs = mcqs.filter(m => m.pyq).length;
@@ -1913,8 +1982,8 @@ function renderTopicSixPartHtml(tp, prefixId, includeHeaderBlock) {
 
   const examplesHtml = exs.length ? `
     <div class="example-box math-font">
-      <div class="sec-kicker" style="margin:0 0 4px;">4. Worked Examples (${exs.slice(0, 3).length})</div>
-      ${exs.slice(0, 3).map(e => `<div class="ex-item">${escHtml(e)}</div>`).join("")}
+      <div class="sec-kicker" style="margin:0 0 4px;">4. Worked Examples (${exs.length})</div>
+      ${exs.map(e => `<div class="ex-item">${escHtml(e)}</div>`).join("")}
     </div>` : "";
 
   const mcqsHtml = mcqs.length ? `
@@ -1934,6 +2003,7 @@ function renderTopicSixPartHtml(tp, prefixId, includeHeaderBlock) {
                 </div>
                 <div class="try-q-stem math-font">${escHtml(mq.q)}</div>
               </button>
+              ${mq.svg ? `<div class="svg-wrap">${mq.svg}</div>` : ""}
               <div style="display:grid;gap:6px;">
                 ${(mq.options || []).map((opt, oi) => `
                   <button type="button" data-try-qid="${qid}" data-try-opt="${oi}" data-try-ans="${mq.ans}" class="btn btn-outline try-opt-btn math-font">
@@ -2247,32 +2317,48 @@ function renderDayDetailContent(d) {
     });
   });
 
-  // END-OF-DAY DAILY REVISION PLAN CARD (Directly BEFORE Daily Quiz!)
+  // END-OF-DAY DAILY REVISION & EMBEDDED CUMULATIVE EXAM REVISION PLAN
   const revCard = document.getElementById("dayDetailRevisionCard");
   const revObj = (APP_DATA.dailyRevisions && APP_DATA.dailyRevisions[`day_${d.day}`]) || null;
   if (revObj && d.type !== "exam_day") {
     const revDone = Boolean(state.revisionsDone[`day_${d.day}`]);
+    const isCum = Boolean(revObj.isExamDayRevision || d.type === "exam");
+    const cumSubjects = Array.isArray(revObj.cumulativeSubjects) ? revObj.cumulativeSubjects : [];
+    const cumHtml = isCum && cumSubjects.length ? `
+      <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--blue-bd);">
+        <strong style="font-size:13px;color:var(--primary);">Cumulative Topics &amp; Questions Covered (${escHtml(revObj.coverageWindow || d.label)}):</strong>
+        <div class="stack-sm" style="margin-top:8px;">
+          ${cumSubjects.map(sb => `
+            <div>
+              <div style="font-size:13px;font-weight:800;color:var(--ink);">${escHtml(sb.subject)} <span style="font-weight:600;color:var(--muted);">(${sb.topicCount} topics · ${sb.pyqCount || 0} PYQs)</span></div>
+              <div class="rev-chip-grid">
+                ${(sb.topics || []).map(tpRef => `<button type="button" class="rev-chip" data-open-rev-topic="${escHtml(tpRef.id)}">${escHtml(tpRef.title)}</button>`).join("")}
+              </div>
+            </div>`).join("")}
+        </div>
+      </div>` : "";
     revCard.innerHTML = `
-      <div class="card" style="border-color:${revDone ? '#34d399' : '#818cf8'};background:${revDone ? 'var(--emerald-bg)' : 'var(--blue-bg)'};">
+      <div class="card" style="border-color:${revDone ? '#34d399' : (isCum ? '#f59e0b' : '#818cf8')};background:${revDone ? 'var(--emerald-bg)' : (isCum ? 'var(--amber-bg)' : 'var(--blue-bg)')};">
         <div class="row-between" style="margin-bottom:8px;">
           <div>
-            <span class="badge b-indigo">Step Before Daily Quiz</span>
-            <h3 style="margin:6px 0 2px;font-size:17px;font-weight:800;">🔁 ${escHtml(revObj.title)}</h3>
+            <span class="badge ${isCum ? 'b-amber' : 'b-indigo'}">${isCum ? "Embedded Same-Day Cumulative Exam Revision" : "Step Before Daily Quiz"}</span>
+            <h3 style="margin:6px 0 2px;font-size:clamp(16px, 4.2vw, 18.5px);font-weight:800;">🔁 ${escHtml(revObj.title)}</h3>
           </div>
           <label class="btn btn-sm ${revDone ? 'btn-green-soft' : 'btn-primary'}" style="cursor:pointer;">
             <input type="checkbox" id="dayRevDoneCb" ${revDone ? "checked" : ""} style="margin:0;" />
             ${revDone ? "Revision Completed ✓" : "Mark Revision Done"}
           </label>
         </div>
-        <p style="margin:0 0 8px;font-size:13px;color:var(--ink-2);">${escHtml(revObj.summary)}</p>
+        <p style="margin:0 0 8px;font-size:clamp(14px, 3.6vw, 15.5px);color:var(--ink);font-weight:500;">${escHtml(revObj.summary)}</p>
+        ${cumHtml}
         ${(revObj.keyConcepts && revObj.keyConcepts.length) ? `
-          <div style="margin-bottom:8px;">
-            <strong style="font-size:12px;color:var(--primary);">Key Concepts &amp; Rules to Revise Now:</strong>
+          <div style="margin:10px 0 8px;">
+            <strong style="font-size:13px;color:var(--primary);">Key Concepts &amp; Rules to Revise (${revObj.keyConcepts.length}):</strong>
             <ul class="lesson-list math-font">${revObj.keyConcepts.map(c => `<li>${escHtml(c)}</li>`).join("")}</ul>
           </div>` : ""}
         ${(revObj.formulas && revObj.formulas.length) ? `
           <div class="formula-box math-font">
-            <strong>Formulas &amp; Shortcuts:</strong>
+            <strong>Formulas &amp; High-Yield Shortcuts (${revObj.formulas.length}):</strong>
             <ul style="margin:5px 0 0;padding-left:18px;">${revObj.formulas.map(f => `<li>${escHtml(f)}</li>`).join("")}</ul>
           </div>` : ""}
       </div>`;
@@ -2281,11 +2367,14 @@ function renderDayDetailContent(d) {
       saveState();
       renderDayDetailContent(d);
     });
+    revCard.querySelectorAll("[data-open-rev-topic]").forEach(btn => {
+      btn.addEventListener("click", () => openTopicTheoryModal(btn.dataset.openRevTopic));
+    });
   } else {
     revCard.innerHTML = "";
   }
 
-  // END-OF-DAY DAILY QUIZ / FULL EXAM CARD (Directly AFTER Daily Revision!)
+  // END-OF-DAY DAILY QUIZ / DUAL COMPULSORY UG QUIZZES / FULL EXAM CARD
   const testCard = document.getElementById("dayDetailTestCard");
   if (d.type === "exam_day") {
     testCard.innerHTML = `
@@ -2302,27 +2391,43 @@ function renderDayDetailContent(d) {
     document.getElementById("dayChecklistBtn").addEventListener("click", showExamDayChecklist);
   } else {
     const isExam = d.type === "exam";
-    const testId = isExam ? d.exam_id : ("quiz_day_" + d.day);
+    const quiz1Id = `quiz_day_${d.day}`;
+    const quiz2Id = (APP_DATA.daily_quizzes && APP_DATA.daily_quizzes[`quiz_day_${d.day}_b`]) ? `quiz_day_${d.day}_b` : null;
+    const testId = isExam ? d.exam_id : quiz1Id;
     const attempt = state.attempts[testId];
-    const lowScore = !isExam && attempt && attempt.score < 10;
+    const attQ1 = state.attempts[quiz1Id];
+    const attQ2 = quiz2Id ? state.attempts[quiz2Id] : null;
+    const low1 = attQ1 && attQ1.score < 10;
+    const low2 = attQ2 && attQ2.score < 10;
     testCard.innerHTML = `
       <div class="hero">
         <div class="row-between">
           <div>
-            <span class="badge" style="background:rgba(255,255,255,0.16);color:#fcd34d;">${isExam ? "9:00 PM – 10:30 PM · 90-Min Full Exam" : "Immediately After Daily Revision"}</span>
+            <span class="badge" style="background:rgba(255,255,255,0.16);color:#fcd34d;">${isExam ? "9:00 PM – 10:30 PM · Cumulative Mock Exam" : (quiz2Id ? "2 Compulsory Daily Quizzes (UG)" : "Immediately After Daily Revision")}</span>
             <h3 style="margin:6px 0 4px;font-size:18px;">${escHtml(d.quiz_title)}</h3>
             <p style="margin:0;font-size:13.5px;color:#dbeafe;">
-              ${attempt ? `Latest Score: <strong>${attempt.score} / ${attempt.total} (${attempt.pct}%)</strong>${lowScore ? " — Score below 10! Retake recommended with fresh PYQs." : ""}` : (isExam ? "100 MCQs · Instant score &amp; explanations." : "15 Level-Calibrated MCQs · Instant score &amp; step-by-step explanations.")}
+              ${isExam
+                ? (attempt ? `Mock Exam Score: <strong>${attempt.score} / ${attempt.total} (${attempt.pct}%)</strong>` : "100 MCQs · Instant Score -> Answer Key -> Step-by-Step Explanations.")
+                : (attQ1 ? `Quiz 1: <strong>${attQ1.score}/${attQ1.total} (${attQ1.pct}%)</strong>${low1 ? " (Score < 10 — Retake recommended)" : ""}` : "15 Level-Calibrated PYQ & Topic MCQs · Instant Score -> Answer Key -> Explanations.")}
+              ${quiz2Id ? (attQ2 ? ` · Quiz 2: <strong>${attQ2.score}/${attQ2.total} (${attQ2.pct}%)</strong>${low2 ? " (Score < 10 — Retake)" : ""}` : " · Quiz 2 (Compulsory): 15 MCQs Pending") : ""}
             </p>
           </div>
           <div class="row">
             <button id="dayOpenReportBtn" class="btn btn-outline">${attempt ? "View Report" : "Answer Key"}</button>
-            <button id="dayStartTestBtn" class="btn ${lowScore ? 'btn-rose-soft' : 'btn-amber'}">${attempt ? (lowScore ? "🔄 Retake Quiz (< 10)" : (isExam ? "Retake 90-Min Exam" : "🔄 Retake Quiz (Fresh Qs)")) : (isExam ? "Start 90-Min Exam" : "Start Daily Quiz (15 Qs)")}</button>
+            <button id="dayStartTestBtn" class="btn ${(!isExam && low1) ? 'btn-rose-soft' : 'btn-amber'}">${attempt ? ((!isExam && low1) ? "🔄 Retake Quiz (< 10)" : (isExam ? "Retake 90-Min Exam" : "🔄 Retake Quiz 1")) : (isExam ? "Start 90-Min Exam" : (quiz2Id ? "Start Compulsory Quiz 1" : "Start Daily Quiz (15 Qs)"))}</button>
+            ${quiz2Id ? `<button id="dayStartQuiz2Btn" class="btn ${low2 ? 'btn-rose-soft' : 'btn-emerald'}">${attQ2 ? (low2 ? "🔄 Retake Quiz 2 (< 10)" : "🔄 Retake Quiz 2") : "Start Compulsory Quiz 2"}</button>` : ""}
+            ${quiz2Id && attQ2 ? `<button id="dayOpenReport2Btn" class="btn btn-outline">Quiz 2 Report</button>` : ""}
           </div>
         </div>
       </div>`;
     document.getElementById("dayStartTestBtn").addEventListener("click", () => startTest(testId));
     document.getElementById("dayOpenReportBtn").addEventListener("click", () => openReport(testId));
+    if (quiz2Id && document.getElementById("dayStartQuiz2Btn")) {
+      document.getElementById("dayStartQuiz2Btn").addEventListener("click", () => startTest(quiz2Id));
+    }
+    if (quiz2Id && document.getElementById("dayOpenReport2Btn")) {
+      document.getElementById("dayOpenReport2Btn").addEventListener("click", () => openReport(quiz2Id));
+    }
   }
 }
 
@@ -2461,12 +2566,13 @@ function renderRevisionTab() {
   listEl.innerHTML = filtered.map(r => {
     const done = Boolean(state.revisionsDone[`day_${r.day}`]);
     const qAtt = r.quizId ? state.attempts[r.quizId] : null;
+    const qAtt2 = r.quiz2Id ? state.attempts[r.quiz2Id] : null;
     return `
-      <div class="card stack-sm" style="${done ? 'border-color:#34d399;background:var(--emerald-bg);' : ''}">
+      <div class="card stack-sm" style="${done ? 'border-color:#34d399;background:var(--emerald-bg);' : (r.isExamDayRevision ? 'border-color:#f59e0b;background:var(--amber-bg);' : '')}">
         <div class="row-between">
           <div class="row">
-            <span class="badge b-blue">Day ${r.day}</span>
-            <strong style="font-size:15px;">${escHtml(r.label)} — Daily Revision Plan</strong>
+            <span class="badge ${r.isExamDayRevision ? 'b-amber' : 'b-blue'}">Day ${r.day}${r.isExamDayRevision ? ' · Cumulative Exam Rev' : ''}</span>
+            <strong style="font-size:15px;">${escHtml(r.label)} — ${escHtml(r.title || "Daily Revision Plan")}</strong>
           </div>
           <label class="btn btn-sm ${done ? 'btn-green-soft' : 'btn-outline'}" style="cursor:pointer;">
             <input type="checkbox" data-rev-cb="day_${r.day}" ${done ? "checked" : ""} style="margin:0;" />
@@ -2475,11 +2581,14 @@ function renderRevisionTab() {
         </div>
         <p style="margin:0;font-size:clamp(14px, 3.6vw, 15.5px);color:var(--ink-2);">${escHtml(r.summary)}</p>
         ${(r.keyConcepts && r.keyConcepts.length) ? `
-          <ul class="lesson-list math-font" style="margin:0;">${r.keyConcepts.slice(0, 4).map(c => `<li>${escHtml(c)}</li>`).join("")}</ul>` : ""}
-        ${(r.formulas && r.formulas.length) ? `<div class="formula-box math-font"><strong>Formulas / Rules:</strong> ${escHtml(r.formulas.slice(0, 3).join(" • "))}</div>` : ""}
+          <ul class="lesson-list math-font" style="margin:0;">${r.keyConcepts.map(c => `<li>${escHtml(c)}</li>`).join("")}</ul>` : ""}
+        ${(r.formulas && r.formulas.length) ? `<div class="formula-box math-font"><strong>Formulas / Rules (${r.formulas.length}):</strong><ul style="margin:4px 0 0;padding-left:18px;">${r.formulas.map(f => `<li>${escHtml(f)}</li>`).join("")}</ul></div>` : ""}
         <div class="row-between" style="padding-top:6px;border-top:1px solid var(--border);">
           <button data-rev-open-day="${r.day}" class="btn btn-outline btn-sm">Open Day ${r.day} Study Room</button>
-          ${r.quizId ? `<button data-rev-quiz="${r.quizId}" class="btn ${(qAtt && qAtt.score < 10) ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${qAtt ? `${qAtt.score}/${qAtt.total}${qAtt.score < 10 ? ' (<10)' : ''} · 🔄 Retake Quiz` : "Finish Revision → Take Daily Quiz"}</button>` : ""}
+          <div class="row">
+            ${r.quizId ? `<button data-rev-quiz="${r.quizId}" class="btn ${(qAtt && qAtt.score < 10) ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${qAtt ? `${r.quiz2Id ? 'Q1: ' : ''}${qAtt.score}/${qAtt.total}${qAtt.score < 10 ? ' (<10)' : ''} · 🔄 Retake` : (r.quiz2Id ? "Take Compulsory Quiz 1" : "Finish Revision → Daily Quiz")}</button>` : ""}
+            ${r.quiz2Id ? `<button data-rev-quiz="${r.quiz2Id}" class="btn ${(qAtt2 && qAtt2.score < 10) ? 'btn-rose-soft' : 'btn-indigo'} btn-sm">${qAtt2 ? `Q2: ${qAtt2.score}/${qAtt2.total}${qAtt2.score < 10 ? ' (<10)' : ''} · 🔄 Retake` : "Take Compulsory Quiz 2"}</button>` : ""}
+          </div>
         </div>
       </div>`;
   }).join("");
@@ -2557,8 +2666,13 @@ function buildDistinctRetakeTest(baseTest) {
     });
   }
 
-  // Gather complete class-calibrated MCQ bank (syllabus + any custom quizzes)
+  // Gather complete class-calibrated MCQ bank (syllabus + sample_papers PYQs + any custom quizzes)
   const bankMap = new Map();
+  Object.values(getSamplePapersDict()).forEach(sp => {
+    (sp.questions || []).forEach(m => {
+      if (m && m.q && !bankMap.has(m.q)) bankMap.set(m.q, { ...m, pyq: true });
+    });
+  });
   (APP_DATA.syllabus || []).forEach(tp => {
     (tp.mcqs || []).forEach(m => {
       if (m && m.q && !bankMap.has(m.q)) {
@@ -2603,7 +2717,15 @@ function buildDistinctRetakeTest(baseTest) {
 
 function renderQuizzes() {
   const quizzes = getAllQuizzesList();
-  document.getElementById("quizzesPageTitle").textContent = `Level-Calibrated Practice Quizzes (${quizzes.length})`;
+  document.getElementById("quizzesPageTitle").textContent = currentClassId === "ug"
+    ? `UG Daily Compulsory Quizzes (${quizzes.length} Total · 2/Day)`
+    : `Level-Calibrated Daily Quizzes (${quizzes.length})`;
+  const subEl = document.getElementById("quizzesPageSub");
+  if (subEl) {
+    subEl.textContent = currentClassId === "ug"
+      ? "UG Study Plan: 2 compulsory 15-MCQ quizzes every day across Dec 2 – Dec 16 (30 quizzes total, PYQ-prioritized)."
+      : "15-day daily quizzes calibrated to your level (PYQs prioritized first). Score < 10 unlocks a fresh Retake set.";
+  }
   const grid = document.getElementById("quizzesGrid");
   grid.innerHTML = quizzes.map(qz => {
     const att = state.attempts[qz.id];
@@ -2613,6 +2735,7 @@ function renderQuizzes() {
         <div>
           <div class="row-between" style="margin-bottom:8px;">
             <span class="badge b-blue">${qz.is_custom ? 'Custom Quiz' : `Day ${qz.day} · ${escHtml(qz.date)}`}</span>
+            ${qz.compulsory ? `<span class="badge b-amber">Compulsory</span>` : ""}
             ${att ? `<span class="badge ${lowScore ? 'b-rose-soft' : 'b-green-soft'}">${att.score}/${att.total} (${att.pct}%)${lowScore ? ' · Score < 10' : ''}</span>` : `<span class="badge b-slate">Pending</span>`}
           </div>
           <h3 style="margin:0;font-size:clamp(15.5px, 4vw, 17px);font-weight:800;">${escHtml(qz.title)}</h3>
@@ -2632,6 +2755,7 @@ function renderQuizzes() {
 
 function renderExams() {
   const exams = Object.values(APP_DATA.full_exams || {});
+  const samples = Object.values(getSamplePapersDict());
   document.getElementById("examsPageSub").textContent = currentClassId === "ug"
     ? "Exact UG pattern: 100 MCQs · 5 Equal Sections × 20 Qs · 90 Minutes · Zero Negative Marking."
     : "Exact AMP NTS pattern: 100 MCQs (50 MAT + 50 SAT) · 90 Minutes · Zero Negative Marking.";
@@ -2644,11 +2768,11 @@ function renderExams() {
         <div>
           <div class="row-between" style="margin-bottom:10px;">
             <span class="badge ${isPyq ? 'b-amber' : 'b-blue'}">Full Exam ${i + 1} · ${escHtml(ex.date)}</span>
-            ${att ? `<span class="badge b-green-soft">${att.score}/100 (${att.pct}%)</span>` : `<span class="badge b-slate">Pending</span>`}
+            ${att ? `<span class="badge b-green-soft">${att.score}/${ex.questions.length} (${att.pct}%)</span>` : `<span class="badge b-slate">Pending</span>`}
           </div>
           <h3 style="margin:0;font-size:15.5px;font-weight:800;">${escHtml(ex.title)}</h3>
           <p style="margin:8px 0 10px;font-size:12.5px;color:var(--ink-2);">${escHtml(ex.scope)}</p>
-          <div style="font-size:12px;color:var(--ink-2);">Slot: <strong>9:00 PM – 10:30 PM</strong> · 90 Mins · No Negative</div>
+          <div style="font-size:12px;color:var(--ink-2);">Slot: <strong>9:00 PM – 10:30 PM</strong> · Same-Day Cumulative Revision Embedded</div>
         </div>
         <div class="row-between" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
           <button data-preview="${ex.id}" class="preview-key-btn btn btn-outline btn-sm">${att ? "Open Report" : "Answer Key"}</button>
@@ -2658,6 +2782,30 @@ function renderExams() {
   }).join("");
   grid.querySelectorAll(".start-test-btn").forEach(b => b.addEventListener("click", () => startTest(b.dataset.start)));
   grid.querySelectorAll(".preview-key-btn").forEach(b => b.addEventListener("click", () => openReport(b.dataset.preview)));
+
+  const spGrid = document.getElementById("samplePapersGrid");
+  if (spGrid) {
+    spGrid.innerHTML = samples.length ? samples.map(sp => {
+      const att = state.attempts[sp.id];
+      return `
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="row-between" style="margin-bottom:8px;">
+              <span class="badge b-indigo">${escHtml(sp.date)}</span>
+              ${att ? `<span class="badge b-green-soft">${att.score}/${att.total} (${att.pct}%)</span>` : `<span class="badge b-slate">${sp.questions.length} PYQs</span>`}
+            </div>
+            <h3 style="margin:0;font-size:clamp(15px, 4vw, 16.5px);font-weight:800;">${escHtml(sp.title)}</h3>
+            <p style="margin:6px 0;font-size:clamp(13px, 3.4vw, 14px);color:var(--muted);">${escHtml(sp.scope)}</p>
+          </div>
+          <div class="row-between" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+            <button data-preview="${sp.id}" class="sp-preview-btn btn btn-outline btn-sm">${att ? "Score & Key" : "Answer Key + Steps"}</button>
+            <button data-start="${sp.id}" class="sp-start-btn btn btn-indigo btn-sm">${att ? "Retake Paper" : "Solve Paper"}</button>
+          </div>
+        </div>`;
+    }).join("") : `<div class="card" style="color:var(--muted);">No additional sample papers loaded.</div>`;
+    spGrid.querySelectorAll(".sp-start-btn").forEach(b => b.addEventListener("click", () => startTest(b.dataset.start)));
+    spGrid.querySelectorAll(".sp-preview-btn").forEach(b => b.addEventListener("click", () => openReport(b.dataset.preview)));
+  }
 }
 
 // --- TEST RUNNER ---
@@ -2795,6 +2943,7 @@ function openReport(testId) {
   stopTimer(); stopTopicTimer();
   state.reportTestId = testId;
   state.reportFilter = "all";
+  state.reportMode = "key";
   const test = getReportTestSnapshot(testId);
   if (!test) return;
   const attempt = state.attempts[testId] || null;
@@ -2804,7 +2953,7 @@ function openReport(testId) {
   const lowScore = Boolean(attempt && !test.is_full_exam && attempt.score < 10);
   const retakeBtn = document.getElementById("retakeFromReportBtn");
   if (retakeBtn) {
-    retakeBtn.textContent = !test.is_full_exam ? (lowScore ? "🔄 Retake Quiz (Score < 10)" : "🔄 Retake Quiz (Fresh Qs)") : "Retake Full Exam";
+    retakeBtn.textContent = !test.is_full_exam ? (lowScore ? "🔄 Retake Quiz (Score < 10)" : "🔄 Retake Quiz (Fresh Qs)") : (test.is_sample_paper ? "Retake Official Paper" : "Retake Full Exam");
   }
 
   const sumCard = document.getElementById("reportSummaryCard");
@@ -2868,6 +3017,7 @@ function openReport(testId) {
       </div>`;
   }).join("");
 
+  document.querySelectorAll("#reportModeBtns .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.rmode === state.reportMode));
   document.querySelectorAll("#reportFilters .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.rf === "all"));
   renderReportQuestions();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2888,6 +3038,46 @@ function renderReportQuestions() {
     list.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No questions match this filter.</div>`;
     return;
   }
+
+  if (state.reportMode === "key") {
+    list.innerHTML = items.map(({ q, i, sel, status }) => {
+      const badge = status === "correct" ? `<span class="badge b-green-soft">Correct ✓</span>` : status === "wrong" ? `<span class="badge b-rose-soft">Wrong ✗</span>` : `<span class="badge b-slate">Not Attempted</span>`;
+      const corrLetter = LETTERS[q.ans] || "A";
+      const corrText = (q.options || [])[q.ans] || "";
+      const selLetter = sel !== undefined ? (LETTERS[sel] || "") : "—";
+      const selText = sel !== undefined ? ((q.options || [])[sel] || "") : "Not Answered";
+      const yourCls = status === "correct" ? "ak-pill right" : (status === "wrong" ? "ak-pill wrong" : "ak-pill");
+      return `
+        <div class="ak-card print-break">
+          <div class="row-between">
+            <div class="row"><strong style="color:var(--primary);">Q${q.num}</strong><span class="badge b-indigo">${escHtml(q.subject)}</span><span class="badge b-slate">${escHtml(q.topic || "General")}</span>${q.pyq ? `<span class="badge b-amber">PYQ</span>` : ""}</div>
+            ${badge}
+          </div>
+          <div class="math-font" style="font-size:clamp(14.5px, 3.8vw, 16px);font-weight:700;color:var(--ink);line-height:1.5;">${escHtml(q.q)}</div>
+          ${q.svg ? `<div class="svg-wrap">${q.svg}</div>` : ""}
+          <div class="ak-compare">
+            <div class="${yourCls}"><strong>Your Answer:</strong> ${sel !== undefined ? `(${selLetter}) <span class="math-font">${escHtml(selText)}</span>` : "Not Attempted"}</div>
+            <div class="ak-pill right"><strong>Correct Answer:</strong> (${corrLetter}) <span class="math-font">${escHtml(corrText)}</span></div>
+          </div>
+          <div class="row-between">
+            <button type="button" class="btn btn-blue-soft btn-sm rep-exp-toggle" data-rep-exp="rep_exp_${i}">Show Step-by-Step Explanation</button>
+          </div>
+          <div id="rep_exp_${i}" class="try-exp-box hidden math-font">
+            <strong>Step-by-Step Solution:</strong> ${escHtml(q.exp || "")}
+          </div>
+        </div>`;
+    }).join("");
+    list.querySelectorAll(".rep-exp-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const box = document.getElementById(btn.dataset.repExp);
+        if (!box) return;
+        const hiddenNow = box.classList.toggle("hidden");
+        btn.textContent = hiddenNow ? "Show Step-by-Step Explanation" : "Hide Explanation";
+      });
+    });
+    return;
+  }
+
   list.innerHTML = items.map(({ q, sel, status }) => {
     const badge = status === "correct" ? `<span class="badge b-green-soft">Correct ✓</span>` : status === "wrong" ? `<span class="badge b-rose-soft">Wrong ✗</span>` : `<span class="badge b-slate">Not Attempted</span>`;
     const optsHtml = q.options.map((opt, oi) => {
@@ -2898,14 +3088,14 @@ function renderReportQuestions() {
     return `
       <div class="card print-break">
         <div class="row-between" style="padding-bottom:8px;border-bottom:1px solid var(--border);">
-          <div class="row"><strong style="color:var(--primary);">Q${q.num}</strong><span class="badge b-indigo">${escHtml(q.subject)}</span><span class="badge b-slate">${escHtml(q.topic)}</span>${q.pyq ? `<span class="badge b-amber">PYQ</span>` : ""}</div>
+          <div class="row"><strong style="color:var(--primary);">Q${q.num}</strong><span class="badge b-indigo">${escHtml(q.subject)}</span><span class="badge b-slate">${escHtml(q.topic || "General")}</span>${q.pyq ? `<span class="badge b-amber">PYQ</span>` : ""}</div>
           ${badge}
         </div>
         <p class="math-font" style="margin:10px 0 6px;font-size:clamp(15px, 4vw, 17px);font-weight:700;color:var(--ink);line-height:1.55;">${escHtml(q.q)}</p>
-        ${q.svg ? `<div>${q.svg}</div>` : ""}
+        ${q.svg ? `<div class="svg-wrap">${q.svg}</div>` : ""}
         <div class="rep-opt-grid">${optsHtml}</div>
         <div style="margin-top:8px;padding:10px 12px;background:var(--blue-bg);border:1px solid var(--blue-bd);border-radius:10px;font-size:clamp(13.5px, 3.6vw, 15px);color:var(--ink);line-height:1.58;">
-          <strong style="color:var(--primary);">Explanation:</strong> <span class="math-font">${escHtml(q.exp)}</span>
+          <strong style="color:var(--primary);">Step-by-Step Explanation:</strong> <span class="math-font">${escHtml(q.exp)}</span>
         </div>
       </div>`;
   }).join("");
@@ -3107,6 +3297,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("backFromReportBtn").addEventListener("click", () => { if (state.activeDayNum) openDayDetail(state.activeDayNum); else showTab(state.activeTab); });
   document.getElementById("retakeFromReportBtn").addEventListener("click", () => { if (state.reportTestId) startTest(state.reportTestId); });
   document.getElementById("printReportBtn").addEventListener("click", () => window.print());
+  document.querySelectorAll("#reportModeBtns .pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.reportMode = btn.dataset.rmode;
+      document.querySelectorAll("#reportModeBtns .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.rmode === state.reportMode));
+      renderReportQuestions();
+    });
+  });
   document.querySelectorAll("#reportFilters .pill-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       state.reportFilter = btn.dataset.rf;

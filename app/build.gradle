@@ -19,9 +19,21 @@ android {
         noCompress += ['js', 'json', 'woff2']
     }
 
+    signingConfigs {
+        release {
+            if (file("release-key.jks").exists()) {
+                storeFile file("release-key.jks")
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig signingConfigs.release
         }
     }
     compileOptions {
