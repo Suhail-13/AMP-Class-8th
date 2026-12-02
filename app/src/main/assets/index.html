@@ -1694,7 +1694,12 @@ function getSamplePapersDict() {
 }
 
 function getAllQuizzesList() {
-  return [...Object.values((APP_DATA && APP_DATA.daily_quizzes) || {}), ...Object.values(getCustomQuizzesDict())];
+  const daily = Object.values((APP_DATA && APP_DATA.daily_quizzes) || {}).sort((a, b) => {
+    const dayDiff = (Number(a.day) || 999) - (Number(b.day) || 999);
+    if (dayDiff !== 0) return dayDiff;
+    return String(a.id || "").localeCompare(String(b.id || ""), undefined, { numeric: true });
+  });
+  return [...daily, ...Object.values(getCustomQuizzesDict())];
 }
 
 function getTestById(id) {
@@ -2754,7 +2759,13 @@ function renderQuizzes() {
 }
 
 function renderExams() {
-  const exams = Object.values(APP_DATA.full_exams || {});
+  const exams = Object.values(APP_DATA.full_exams || {}).sort((a, b) => {
+    const order = { exam1: 1, exam2: 2, exam3: 3 };
+    const oa = order[a.id] ?? 99;
+    const ob = order[b.id] ?? 99;
+    if (oa !== ob) return oa - ob;
+    return String(a.id || "").localeCompare(String(b.id || ""), undefined, { numeric: true });
+  });
   const samples = Object.values(getSamplePapersDict());
   document.getElementById("examsPageSub").textContent = currentClassId === "ug"
     ? "Exact UG pattern: 100 MCQs · 5 Equal Sections × 20 Qs · 90 Minutes · Zero Negative Marking."
