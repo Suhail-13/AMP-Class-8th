@@ -3,7 +3,11 @@ name: Build AMP NTS 2026 Offline APK
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-apk:
@@ -69,3 +73,25 @@ jobs:
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: warn
+
+      - name: Determine Release Tag
+        id: release_meta
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            TAG="${{ github.ref_name }}"
+          else
+            VER=$(grep -E 'versionName[[:space:]]+"' app/build.gradle | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
+            TAG="v${VER:-3.0}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Standalone Release APK to GitHub Releases
+        if: hashFiles('app/build/outputs/apk/release/app-release.apk') != ''
+        uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ steps.release_meta.outputs.tag }}
+          name: AMP NTS 2026 ${{ steps.release_meta.outputs.tag }}
+          generate_release_notes: true
+          files: app/build/outputs/apk/release/app-release.apk
