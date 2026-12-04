@@ -26,7 +26,9 @@ class MainActivity : AppCompatActivity() {
         settings.databaseEnabled = true
         settings.allowFileAccess = true
         settings.cacheMode = WebSettings.LOAD_NO_CACHE
-        settings.builtInZoomControls = false
+        settings.setSupportZoom(true)
+        settings.builtInZoomControls = true
+        settings.displayZoomControls = false
 
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = WebChromeClient()
